@@ -31,6 +31,7 @@ jobs:
   validate-version:
     name: validate release version
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -87,6 +88,7 @@ jobs:
     name: linux ${{ matrix.arch }} binary
     needs: validate-version
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -142,6 +144,7 @@ jobs:
     name: macos ${{ matrix.arch }} binary
     needs: validate-version
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -224,6 +227,7 @@ jobs:
     name: windows x86_64 binary
     needs: validate-version
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -312,6 +316,7 @@ jobs:
   check-secrets:
     name: check publish credentials
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       docker_enabled: ${{ steps.check.outputs.docker_enabled }}
       aur_enabled: ${{ steps.check.outputs.aur_enabled }}
@@ -341,6 +346,7 @@ jobs:
     needs: [binary, check-secrets, validate-version]
     if: needs.check-secrets.outputs.docker_enabled == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
@@ -401,6 +407,7 @@ jobs:
     needs: [binary, check-secrets, validate-version]
     if: needs.check-secrets.outputs.docker_enabled == 'true'
     runs-on: ubuntu-22.04-arm
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
@@ -463,6 +470,7 @@ jobs:
     needs: [check-secrets, docker-amd64, docker-arm64, validate-version]
     if: needs.check-secrets.outputs.docker_enabled == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -514,6 +522,7 @@ jobs:
     name: github release
     needs: [binary, macos, windows, rpm, validate-version]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -619,6 +628,7 @@ jobs:
     needs: [check-secrets, github-release, validate-version]
     if: needs.check-secrets.outputs.aur_enabled == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     container: archlinux@sha256:3406a568f45d68f0bef35dc80b3eacec8bda59b0292b2e50d5932ba1667f20cf # latest, 2026-07-27
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -724,6 +734,7 @@ jobs:
     name: Fedora RPM (${{ matrix.arch }})
     needs: [binary, validate-version]
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     strategy:
       matrix:
         include:

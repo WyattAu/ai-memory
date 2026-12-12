@@ -85,6 +85,7 @@ jobs:
   changes:
     name: detect platform-sensitive changes
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       platform: ${{ steps.filter.outputs.platform }}
       wikisync: ${{ steps.filter.outputs.wikisync }}
@@ -117,6 +118,8 @@ jobs:
               - 'tests/install_ps1.ps1'
               - '.github/workflows/windows.yml'
             wikisync:
+              timeout-minutes: 30
+              timeout-minutes: 30
               - 'companions/ai-memory-wikisync/**'
               - '.github/workflows/windows.yml'
 
@@ -154,6 +157,7 @@ jobs:
       contains(github.event.pull_request.labels.*.name, 'windows') ||
       needs.changes.outputs.platform == 'true'
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4 # stable
@@ -207,6 +211,7 @@ jobs:
       contains(github.event.pull_request.labels.*.name, 'windows') ||
       needs.changes.outputs.platform == 'true'
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: hook bundle (Git Bash)
