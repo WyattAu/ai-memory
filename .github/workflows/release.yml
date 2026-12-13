@@ -493,9 +493,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Publish multi-arch manifest
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
         run: |
           set -euo pipefail
-          image="${{ secrets.DOCKERHUB_USERNAME }}/ai-memory"
+          image="${DOCKERHUB_USERNAME}/ai-memory"
           refs=()
           for digest_file in /tmp/digests/*; do
             refs+=("${image}@sha256:$(basename "$digest_file")")
@@ -510,9 +512,11 @@ jobs:
             "${refs[@]}"
 
       - name: Smoke test the published image
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
         run: |
           set -euo pipefail
-          image="${{ secrets.DOCKERHUB_USERNAME }}/ai-memory:${{ needs.validate-version.outputs.version }}"
+          image="${DOCKERHUB_USERNAME}/ai-memory:${{ needs.validate-version.outputs.version }}"
           for platform in linux/amd64 linux/arm64; do
             docker pull --platform "$platform" "$image"
             docker run --rm --platform "$platform" "$image" --version
