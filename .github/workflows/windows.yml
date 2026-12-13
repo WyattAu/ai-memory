@@ -121,6 +121,7 @@ jobs:
               timeout-minutes: 30
               timeout-minutes: 30
               timeout-minutes: 30
+              timeout-minutes: 30
               - 'companions/ai-memory-wikisync/**'
               - '.github/workflows/windows.yml'
 
