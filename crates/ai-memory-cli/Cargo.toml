@@ -78,11 +78,10 @@ rmcp = { workspace = true, features = [
     "transport-streamable-http-client-reqwest",
     "reqwest-tls-no-provider",
 ] }
-# The reqwest 0.13 that rmcp's client transport is built on, named so the bridge
-# can hand rmcp its own client (`mcp_bridge::upstream_transport`) instead of
-# rmcp's default, which reads `HTTP_PROXY` and friends. No features of its own:
-# rmcp's choice above is the whole TLS setup.
-reqwest-mcp = { package = "reqwest", version = "0.13", default-features = false }
+# The workspace `reqwest` is now 0.13 — the same package rmcp's client
+# transport is built on — so a rename is illegal (one package may appear only
+# once in a crate's deps). The bridge hands rmcp the workspace client directly
+# (`mcp_bridge::upstream_transport`); its TLS setup is rmcp's choice above.
 rustls = { workspace = true }
 serde.workspace = true
 serde_json.workspace = true

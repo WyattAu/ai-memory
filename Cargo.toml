@@ -115,7 +115,7 @@ toml_edit = "0.22"
 secrecy = { version = "0.10", features = ["serde"] }
 subtle = "2"
 getrandom = "0.3"
-base64 = "0.22"
+base64 = "0.23"
 
 # Storage.
 rusqlite = { version = "0.32", features = ["bundled", "backup"] }
@@ -178,15 +178,15 @@ icu_normalizer = "2"
 git2 = { version = "0.21", default-features = false, features = ["vendored-libgit2"] }
 
 # LLM provider HTTP.
-# `rustls-tls` bundles the Mozilla webpki root store and ignores the OS trust
-# store, so a CA an operator installed locally — Caddy's `tls internal`, a
-# corporate MITM appliance, any private PKI — is invisible to this client even
-# though `curl` and the agent CLIs trust it. That made lifecycle capture fail
-# with `UnknownIssuer` on every install following the project's own
-# HTTPS-via-proxy Path 2 (#492). `rustls-tls-native-roots` reads the platform
-# store instead; the runtime image installs `ca-certificates`, so the server
-# path keeps a populated store.
-reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots", "stream"] }
+# 0.12's `rustls-tls` bundled the Mozilla webpki root store and ignored the OS
+# trust store, so a CA an operator installed locally — Caddy's `tls internal`,
+# a corporate MITM appliance, any private PKI — was invisible to this client
+# even though `curl` and the agent CLIs trust it. That made lifecycle capture
+# fail with `UnknownIssuer` on every install following the project's own
+# HTTPS-via-proxy Path 2 (#492). reqwest 0.13's `rustls` verifies against the
+# platform trust store again (rustls-platform-verifier); the runtime image
+# installs `ca-certificates`, so the server path keeps a populated store.
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "stream"] }
 # Local (in-process, pure-Rust) embeddings — 2.0 item 5.
 candle-core = "0.11"
 candle-nn = "0.11"

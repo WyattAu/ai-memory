@@ -210,13 +210,13 @@ pub(crate) fn upstream_transport(
     server_url: &str,
     session_id: Option<&str>,
     auth_token: Option<&str>,
-) -> Result<StreamableHttpClientTransport<reqwest_mcp::Client>> {
+) -> Result<StreamableHttpClientTransport<reqwest::Client>> {
     // First: it installs the crypto provider the client builder needs.
     let config = upstream_config(server_url, session_id, auth_token)?;
-    let client = reqwest_mcp::Client::builder()
+    let client = reqwest::Client::builder()
         .no_proxy()
         .pool_max_idle_per_host(0)
-        .redirect(reqwest_mcp::redirect::Policy::none())
+        .redirect(reqwest::redirect::Policy::none())
         .build()
         .context("building the MCP bridge HTTP client")?;
     Ok(StreamableHttpClientTransport::with_client(client, config))
