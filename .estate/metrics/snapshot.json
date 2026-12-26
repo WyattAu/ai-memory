@@ -1,0 +1,360 @@
+{
+  "data": {
+    "collected_at": "2026-12-26T21:04:22Z",
+    "commit": "be1cb74b0",
+    "families": {
+      "bench": {
+        "data": {
+          "dir": "/home/wyatt/dev/src/github.com/WyattAu/ai-memory/target/criterion",
+          "source": "target/criterion (existing bench output)",
+          "status": "no-benches"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.bench",
+        "updated_at": "2026-12-26T21:04:21Z",
+        "ver": 1
+      },
+      "cargo": {
+        "data": {
+          "crate": "ai-memory",
+          "downloads": 675,
+          "downloads_recent": 111,
+          "source": "https://crates.io/crates/ai-memory",
+          "status": "ok",
+          "version_local": "3.2.4",
+          "version_published": "1.0.4",
+          "workspace_crates": 1
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.cargo",
+        "updated_at": "2026-12-26T21:04:16Z",
+        "ver": 1
+      },
+      "ci": {
+        "data": {
+          "last_failure": null,
+          "pass_rate": 0.75,
+          "repo": "WyattAu/ai-memory",
+          "runs_completed": 4,
+          "runs_success": 3,
+          "source": "https://github.com/WyattAu/ai-memory/actions",
+          "status": "ok",
+          "window_days": 30
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.ci",
+        "updated_at": "2026-12-26T21:04:17Z",
+        "ver": 1
+      },
+      "code": {
+        "data": {
+          "edition": "2024",
+          "features": 0,
+          "files": 529,
+          "lines": 547421,
+          "msrv": "1.95",
+          "source": "source scan + Cargo.toml",
+          "status": "ok",
+          "unsafe_blocks": 48,
+          "unwrap_expect": 26193
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.code",
+        "updated_at": "2026-12-26T21:04:20Z",
+        "ver": 1
+      },
+      "competitors": {
+        "data": {
+          "rows": [
+            {
+              "crate": "ai-memory",
+              "direct_deps": 0,
+              "downloads": 675,
+              "github": "WyattAu/ai-memory",
+              "license": "MIT",
+              "msrv": "n/a",
+              "no_std_support": false,
+              "open_issues": 0,
+              "stars": 0,
+              "version": "1.0.4",
+              "wasm_support": false
+            }
+          ],
+          "set": [],
+          "source": "crates.io API + GitHub API + raw manifests",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.competitors",
+        "updated_at": "2026-12-26T21:04:21Z",
+        "ver": 1
+      },
+      "docs": {
+        "data": {
+          "by_kind": {},
+          "by_status": {},
+          "registered": 0,
+          "source": "front matter scan (doc-format v1)",
+          "status": "ok",
+          "unregistered": 178
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.docs",
+        "updated_at": "2026-12-26T21:04:21Z",
+        "ver": 1
+      },
+      "git": {
+        "data": {
+          "commits_90d": 2423,
+          "contributors": 202,
+          "last_commit_age_days": 5,
+          "source": "git log/shortlog/tag",
+          "status": "ok",
+          "tags": 176
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.git",
+        "updated_at": "2026-12-26T21:04:21Z",
+        "ver": 1
+      },
+      "graph": {
+        "data": {
+          "deps_direct": 68,
+          "duplicate_crates": 31,
+          "duplicates": [
+            {
+              "crate": "base64",
+              "versions": 3
+            },
+            {
+              "crate": "cpufeatures",
+              "versions": 2
+            },
+            {
+              "crate": "darling",
+              "versions": 2
+            },
+            {
+              "crate": "darling_core",
+              "versions": 2
+            },
+            {
+              "crate": "darling_macro",
+              "versions": 2
+            },
+            {
+              "crate": "fancy-regex",
+              "versions": 2
+            },
+            {
+              "crate": "foldhash",
+              "versions": 2
+            },
+            {
+              "crate": "getrandom",
+              "versions": 3
+            },
+            {
+              "crate": "hashbrown",
+              "versions": 4
+            },
+            {
+              "crate": "r-efi",
+              "versions": 2
+            },
+            {
+              "crate": "rand",
+              "versions": 2
+            },
+            {
+              "crate": "rand_core",
+              "versions": 3
+            },
+            {
+              "crate": "syn",
+              "versions": 2
+            },
+            {
+              "crate": "thiserror",
+              "versions": 2
+            },
+            {
+              "crate": "thiserror-impl",
+              "versions": 2
+            },
+            {
+              "crate": "toml_datetime",
+              "versions": 2
+            },
+            {
+              "crate": "toml_edit",
+              "versions": 2
+            },
+            {
+              "crate": "windows-link",
+              "versions": 2
+            },
+            {
+              "crate": "windows-result",
+              "versions": 2
+            },
+            {
+              "crate": "windows-sys",
+              "versions": 4
+            }
+          ],
+          "lock_packages": 522,
+          "source": "Cargo.lock",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.graph",
+        "updated_at": "2026-12-26T21:04:21Z",
+        "ver": 1
+      },
+      "platform": {
+        "data": {
+          "async_runtime": "sync",
+          "ci_os_runners": 0,
+          "crate_type": [
+            "lib"
+          ],
+          "edition": "2024",
+          "msrv": "1.95",
+          "no_std": false,
+          "source": "Cargo.toml + source scan + CI config",
+          "status": "ok",
+          "wasm_ci_tested": false
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.platform",
+        "updated_at": "2026-12-26T21:04:20Z",
+        "ver": 1
+      },
+      "security": {
+        "data": {
+          "advisories": [
+            {
+              "id": "RUSTSEC-2026-0459",
+              "package": "libsqlite3-sys",
+              "title": "`libsqlite3-sys` via C SQLite CVE-2026-119375"
+            },
+            {
+              "id": "RUSTSEC-2026-0418",
+              "package": "libz-sys",
+              "title": "libz-sys build script leaks environment variables in the build directory"
+            },
+            {
+              "id": "RUSTSEC-2026-0544",
+              "package": "libz-sys",
+              "title": "libz-sys: heap buffer overflow"
+            },
+            {
+              "id": "RUSTSEC-2026-0538",
+              "package": "quinn-udp",
+              "title": "Receive loop can spin after a truncated datagram"
+            },
+            {
+              "id": "RUSTSEC-2026-0457",
+              "package": "rmcp",
+              "title": "OAuth client SSRF filter checks host strings, not resolved addresses"
+            },
+            {
+              "id": "RUSTSEC-2026-0462",
+              "package": "rmcp",
+              "title": "Unbounded response body buffering in Streamable HTTP clients"
+            },
+            {
+              "id": "RUSTSEC-2026-0649",
+              "package": "serde_json",
+              "title": "Deserializing RawValue from Map skips JSON validation"
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "package": "serde_json",
+              "title": "Parsing Value from untrusted input can overflow stack"
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "package": "serde_json",
+              "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
+            },
+            {
+              "id": "RUSTSEC-2026-0592",
+              "package": "url",
+              "title": "Stack overflow in `Url::origin()` on nested `blob:` URLs"
+            }
+          ],
+          "advisories_open": 10,
+          "source": "cargo audit (ai-memory)",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.security",
+        "updated_at": "2026-12-26T21:04:20Z",
+        "ver": 1
+      },
+      "size": {
+        "data": {
+          "dir": "/home/wyatt/dev/src/github.com/WyattAu/ai-memory/target/release",
+          "status": "not-built"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.size",
+        "updated_at": "2026-12-26T21:04:21Z",
+        "ver": 1
+      }
+    },
+    "history": {},
+    "metrics": [
+      {
+        "label": "measured",
+        "name": "cargo.version.published",
+        "source": "https://crates.io/crates/ai-memory",
+        "unit": "text",
+        "value": "1.0.4"
+      },
+      {
+        "label": "measured",
+        "name": "cargo.downloads",
+        "source": "https://crates.io/crates/ai-memory",
+        "unit": "count",
+        "value": 675
+      },
+      {
+        "label": "measured",
+        "name": "workspace.crate_count",
+        "source": "cargo metadata",
+        "unit": "count",
+        "value": 1
+      },
+      {
+        "label": "measured",
+        "name": "ci.pass_rate.30d",
+        "source": "https://github.com/WyattAu/ai-memory/actions",
+        "unit": "ratio",
+        "value": 0.75
+      },
+      {
+        "label": "measured",
+        "name": "ci.runs_completed.30d",
+        "source": "https://github.com/WyattAu/ai-memory/actions",
+        "unit": "count",
+        "value": 4
+      },
+      {
+        "label": "measured",
+        "name": "security.advisories.open",
+        "source": "cargo audit",
+        "unit": "count",
+        "value": 10
+      }
+    ],
+    "repo": "ai-memory",
+    "repo_slug": "WyattAu/ai-memory"
+  },
+  "fmt": "estate.data",
+  "kind": "estate.metrics.snapshot",
+  "updated_at": "2026-12-26T21:04:22Z",
+  "ver": 1
+}
