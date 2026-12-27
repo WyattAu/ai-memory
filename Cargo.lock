@@ -354,6 +354,7 @@ dependencies = [
  "sha2",
  "tempfile",
  "tokio",
+ "units-kit",
  "uuid",
 ]
 
@@ -3655,7 +3656,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8050abb251097357e24aff63ba2c52a6309ecb7d23a5474023df960a02694d8"
 dependencies = [
  "annotate-snippets",
- "base64 0.22.1",
+ "base64 0.23.1",
  "encoding_rs_io",
  "granit-parser",
  "nohash-hasher",
@@ -4500,6 +4501,12 @@ name = "unicode_categories"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39ec24b3121d976906ece63c9daad25b85969647682eee313cb5779fdd69e14e"
+
+[[package]]
+name = "units-kit"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fd09977bf8681f7d31791eb30f836dcbaf962f976dcedbe735f6d298dfe728d"
 
 [[package]]
 name = "untrusted"

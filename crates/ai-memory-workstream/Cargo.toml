@@ -22,6 +22,7 @@ libc.workspace = true
 rusqlite.workspace = true
 ruzstd.workspace = true
 tokio.workspace = true
+units-kit.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]

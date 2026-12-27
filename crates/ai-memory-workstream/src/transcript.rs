@@ -17,22 +17,23 @@ use ruzstd::decoding::{FrameDecoder, StreamingDecoder};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest as _, Sha256};
+use units::{bytes, limits};
 use uuid::Uuid;
 
 use crate::{ManagedHarness, clean_path};
 
 const MAX_SCAN_FILES: usize = 50_000;
-const MAX_EVENT_BYTES: usize = 128 * 1024;
-const MAX_SESSION_HEADER_BYTES: usize = 128 * 1024;
-const MAX_SOURCE_RECORD_BYTES: usize = 1024 * 1024;
+const MAX_EVENT_BYTES: usize = 128 * limits::KIB;
+const MAX_SESSION_HEADER_BYTES: usize = 128 * limits::KIB;
+const MAX_SOURCE_RECORD_BYTES: usize = limits::MIB;
 const MAX_EXPORTED_EVENTS: usize = 4_096;
-const MAX_EXPORTED_BYTES: usize = 32 * 1024 * 1024;
+const MAX_EXPORTED_BYTES: usize = 32 * limits::MIB;
 const MAX_SOURCE_RECORDS: usize = 32_768;
-const MAX_SOURCE_BYTES: usize = 64 * 1024 * 1024;
-const MAX_SESSION_METADATA_BYTES: u64 = 1024 * 1024;
+const MAX_SOURCE_BYTES: usize = 64 * limits::MIB;
+const MAX_SESSION_METADATA_BYTES: u64 = bytes::MIB;
 /// `agy` cuts `display` near 8 KiB; 4-byte UTF-8 and JSON escaping stay well
 /// under this.
-const MAX_ANTIGRAVITY_HISTORY_LINE_BYTES: usize = 64 * 1024;
+const MAX_ANTIGRAVITY_HISTORY_LINE_BYTES: usize = 64 * limits::KIB;
 /// A new conversation's first prompt is logged without an id, within a second
 /// of its `.db` being created.
 const ANTIGRAVITY_OPENING_PROMPT_WINDOW: Duration = Duration::from_secs(5);
@@ -1479,7 +1480,7 @@ fn hash_file_prefix(file: &mut File, len: u64) -> Result<Option<Sha256>> {
     file.seek(SeekFrom::Start(0))?;
     let mut hasher = Sha256::new();
     let mut remaining = len;
-    let mut buffer = [0_u8; 16 * 1024];
+    let mut buffer = [0_u8; 16 * limits::KIB];
     while remaining > 0 {
         let limit = remaining.min(buffer.len() as u64) as usize;
         let read = file.read(&mut buffer[..limit])?;
@@ -1500,7 +1501,7 @@ fn discard_through_newline(
     reader: &mut impl BufRead,
     feed: &mut impl FnMut(&[u8]),
 ) -> std::io::Result<(u64, bool)> {
-    const CHUNK: u64 = 64 * 1024;
+    const CHUNK: u64 = 64 * bytes::KIB;
     let mut chunk = Vec::new();
     let mut consumed = 0_u64;
     loop {
@@ -4592,8 +4593,8 @@ fn export_antigravity(
 
 const ANTIGRAVITY_PROMPTS_ONLY: &str = "Antigravity assistant and tool steps are not decodable; only explicit user prompts were imported";
 
-const MAX_ANTIGRAVITY_BRAIN_BYTES: u64 = 8 * 1024 * 1024;
-const MAX_ANTIGRAVITY_BRAIN_LINE_BYTES: usize = 1024 * 1024;
+const MAX_ANTIGRAVITY_BRAIN_BYTES: u64 = 8 * bytes::MIB;
+const MAX_ANTIGRAVITY_BRAIN_LINE_BYTES: usize = limits::MIB;
 
 fn antigravity_brain_prompt_events(
     home: &Path,

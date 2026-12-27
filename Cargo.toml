@@ -88,6 +88,9 @@ tracing-appender = "0.2"
 # Time & IDs.
 jiff = { version = "0.2", features = ["serde"] }
 uuid = { version = "1", features = ["v4", "v5", "v7", "serde"] }
+# Byte/time unit constants (KiB/MiB/GiB limits, SECS_PER_DAY) instead of
+# hand-rolled `1024 * 1024` literals.
+units-kit = "0.2"
 
 # Config & CLI.
 figment = { version = "0.10", features = ["toml", "env"] }
