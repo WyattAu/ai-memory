@@ -3195,7 +3195,7 @@ pub fn admit_hook_session_event(
         String,
         Option<String>,
         Option<i64>,
-        u64,
+        i64,
         Option<String>,
     );
     let existing: Option<Row> = tx.query_row(
@@ -3307,7 +3307,7 @@ pub fn admit_hook_session_event(
         owner,
     };
     if session_end && ended_at.is_some() {
-        let count: u64 = tx.query_row(
+        let count: i64 = tx.query_row(
             "SELECT COUNT(*) FROM observations WHERE session_id = ?1",
             params![session.id.as_bytes()],
             |r| r.get(0),
@@ -4094,10 +4094,10 @@ pub(crate) fn bump_client_activity(
             stmt.execute(params![
                 client,
                 day,
-                reads,
-                writes,
+                i64::try_from(*reads).unwrap_or(0),
+                i64::try_from(*writes).unwrap_or(0),
                 crate::CLIENT_ACTIVITY_OVERFLOW_CLIENT,
-                crate::CLIENT_ACTIVITY_MAX_CLIENTS_PER_DAY,
+                crate::CLIENT_ACTIVITY_MAX_CLIENTS_PER_DAY as i64,
             ])?;
         }
     }
@@ -4704,7 +4704,7 @@ pub fn prune_consolidated_observations(
                 workspace_id.as_bytes(),
                 project_id.as_bytes(),
                 cutoff_us,
-                u64::try_from(batch).unwrap_or(u64::MAX),
+                i64::try_from(batch).unwrap_or(i64::MAX),
             ],
             |row| row.get::<_, Vec<u8>>(0),
         )?;
@@ -6812,7 +6812,7 @@ pub(crate) fn purge_session_with_owner(
     // `observations.session_id` is `ON DELETE CASCADE` (V01) with no regard
     // for the observation's own `project_id`, so an observation stamped into
     // a sibling project by this session is deleted right along with it.
-    let collateral_observations_deleted: u64 = tx.query_row(
+    let collateral_observations_deleted: i64 = tx.query_row(
         "SELECT COUNT(*) FROM observations WHERE session_id = ?1 AND project_id != ?2",
         rusqlite::params![&sid[..], &pid[..]],
         |row| row.get(0),
@@ -6821,7 +6821,7 @@ pub(crate) fn purge_session_with_owner(
     // NULL` (V02): a handoff living in another project — authored by this
     // session, or accepted by it — is not deleted, but loses the link back
     // to it.
-    let collateral_handoffs_denulled: u64 = tx.query_row(
+    let collateral_handoffs_denulled: i64 = tx.query_row(
         "SELECT COUNT(*) FROM handoffs \
          WHERE project_id != ?1 AND (from_session_id = ?2 OR accepted_by_session = ?2)",
         rusqlite::params![&pid[..], &sid[..]],
@@ -6839,14 +6839,14 @@ pub(crate) fn purge_session_with_owner(
         // Same counts a confirmed purge would produce, read the same way it
         // decides what to delete — via `SELECT`, never a `DELETE` rolled
         // back. Nothing was written, so rolling back here is free.
-        let observations_deleted: u64 = tx.query_row(
+        let observations_deleted: i64 = tx.query_row(
             "SELECT COUNT(*) FROM observations \
               WHERE session_id = ?1 AND workspace_id = ?2 AND project_id = ?3",
             rusqlite::params![&sid[..], &wid[..], &pid[..]],
             |row| row.get(0),
         )?;
         // Authored only. See the note above about accepted handoffs.
-        let handoffs_deleted: u64 = tx.query_row(
+        let handoffs_deleted: i64 = tx.query_row(
             "SELECT COUNT(*) FROM handoffs \
               WHERE from_session_id = ?1 AND workspace_id = ?2 AND project_id = ?3",
             rusqlite::params![&sid[..], &wid[..], &pid[..]],
@@ -6854,13 +6854,14 @@ pub(crate) fn purge_session_with_owner(
         )?;
         tx.rollback()?;
         return Ok(PurgeSessionSummary {
-            observations_deleted,
-            handoffs_deleted,
+            observations_deleted: u64::try_from(observations_deleted).unwrap_or(0),
+            handoffs_deleted: u64::try_from(handoffs_deleted).unwrap_or(0),
             pages_deleted: page_ids.len() as u64,
             auto_improve_runs_deleted: run_ids.len() as u64,
             removed_paths,
-            collateral_observations_deleted,
-            collateral_handoffs_denulled,
+            collateral_observations_deleted: u64::try_from(collateral_observations_deleted)
+                .unwrap_or(0),
+            collateral_handoffs_denulled: u64::try_from(collateral_handoffs_denulled).unwrap_or(0),
             compacted: false,
         });
     }
@@ -6958,13 +6959,13 @@ pub(crate) fn purge_session_with_owner(
     }
 
     Ok(PurgeSessionSummary {
-        observations_deleted,
-        handoffs_deleted,
+        observations_deleted: u64::try_from(observations_deleted).unwrap_or(0),
+        handoffs_deleted: u64::try_from(handoffs_deleted).unwrap_or(0),
         pages_deleted,
         auto_improve_runs_deleted,
         removed_paths,
-        collateral_observations_deleted,
-        collateral_handoffs_denulled,
+        collateral_observations_deleted: u64::try_from(collateral_observations_deleted).unwrap_or(0),
+        collateral_handoffs_denulled: u64::try_from(collateral_handoffs_denulled).unwrap_or(0),
         compacted: compaction == Compaction::Reclaim,
     })
 }
@@ -17553,10 +17554,10 @@ pub(crate) mod tests {
             ),
             Err(StoreError::SessionCollision)
         ));
-        let observations: u64 = conn
+        let observations: i64 = conn
             .query_row("SELECT COUNT(*) FROM observations", [], |row| row.get(0))
             .unwrap();
-        let keys: u64 = conn
+        let keys: i64 = conn
             .query_row("SELECT COUNT(*) FROM ingest_keys", [], |row| row.get(0))
             .unwrap();
         assert_eq!((observations, keys), (0, 0));
@@ -17856,7 +17857,7 @@ pub(crate) mod tests {
             Err(StoreError::SessionCollision)
         ));
 
-        let observations: u64 = conn
+        let observations: i64 = conn
             .query_row("SELECT COUNT(*) FROM observations", [], |row| row.get(0))
             .unwrap();
         assert_eq!(observations, 0, "neither rejection may leave a row");
@@ -17896,7 +17897,7 @@ pub(crate) mod tests {
             )
             .unwrap();
         assert_eq!(ended, None, "a foreign-scope end must not end the session");
-        let observations: u64 = conn
+        let observations: i64 = conn
             .query_row("SELECT COUNT(*) FROM observations", [], |row| row.get(0))
             .unwrap();
         assert_eq!(observations, 0);
@@ -18113,7 +18114,7 @@ pub(crate) mod tests {
         ));
 
         let conn = Connection::open(path).unwrap();
-        let observations: u64 = conn
+        let observations: i64 = conn
             .query_row("SELECT COUNT(*) FROM observations", [], |row| row.get(0))
             .unwrap();
         assert_eq!(observations, 1);
@@ -18138,7 +18139,7 @@ pub(crate) mod tests {
             ),
             Err(StoreError::InvalidState(_))
         ));
-        let counts: (u64, u64, u64) = conn
+        let counts: (i64, i64, i64) = conn
             .query_row(
                 "SELECT (SELECT COUNT(*) FROM sessions), (SELECT COUNT(*) FROM observations), (SELECT COUNT(*) FROM ingest_keys)",
                 [],
@@ -18163,11 +18164,11 @@ pub(crate) mod tests {
             ),
             Err(StoreError::SessionCollision)
         ));
-        let counts: (u64, u64) = conn
+        let counts: (i64, i64) = conn
             .query_row(
                 "SELECT (SELECT COUNT(*) FROM observations), (SELECT COUNT(*) FROM ingest_keys)",
                 [],
-                |row| Ok((row.get(0)?, row.get(1)?)),
+                |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?)),
             )
             .unwrap();
         assert_eq!(counts, (0, 0));
@@ -18188,7 +18189,7 @@ pub(crate) mod tests {
             ),
             Err(StoreError::SessionCollision)
         ));
-        let counts: (u64, u64, u64) = conn
+        let counts: (i64, i64, i64) = conn
             .query_row("SELECT (SELECT COUNT(*) FROM sessions), (SELECT COUNT(*) FROM observations), (SELECT COUNT(*) FROM ingest_keys)", [], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))
             .unwrap();
         assert_eq!(counts, (0, 0, 0));
@@ -18327,7 +18328,7 @@ pub(crate) mod tests {
             .unwrap(),
             HookSessionAdmission::InvalidMissingEnd
         ));
-        let counts: (u64, u64, u64) = conn
+        let counts: (i64, i64, i64) = conn
             .query_row(
                 "SELECT (SELECT COUNT(*) FROM sessions), (SELECT COUNT(*) FROM observations), (SELECT COUNT(*) FROM ingest_keys)",
                 [],

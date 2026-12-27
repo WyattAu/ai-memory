@@ -24,7 +24,8 @@ use ai_memory_wiki::{Wiki, WikiError, WritePageRequest};
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{
-    CallToolResult, ContentBlock as Content, Implementation, ListToolsResult,
+    CallToolResponse, CallToolResult, ContentBlock as Content, Implementation, ListToolsResult,
+    MetaObject,
     PaginatedRequestParams, ProtocolVersion, ServerCapabilities, ServerInfo, Tool,
 };
 use rmcp::service::RequestContext;
@@ -6883,9 +6884,10 @@ impl ServerHandler for AiMemoryServer {
         &self,
         request: rmcp::model::CallToolRequestParams,
         mut context: rmcp::service::RequestContext<RoleServer>,
-    ) -> Result<rmcp::model::CallToolResult, McpError> {
-        // rmcp moves params._meta into RequestContext before dispatch.
-        attach_native_session(&mut context.extensions, &context.meta);
+    ) -> Result<rmcp::model::CallToolResponse, McpError> {
+        // rmcp 3.x moves params._meta into RequestContext (now an
+        // Option<RequestMetaObject>) before dispatch.
+        attach_native_session(&mut context.extensions, Some(&context.meta.0));
         self.record_client_activity(&request.name, &context);
         let tcc = rmcp::handler::server::tool::ToolCallContext::new(self, request, context);
         self.tool_router.call(tcc).await
@@ -7807,11 +7809,14 @@ fn default_parts() -> axum::http::request::Parts {
 #[derive(Clone)]
 struct NativeSessionId(String);
 
-fn attach_native_session(extensions: &mut rmcp::model::Extensions, meta: &rmcp::model::Meta) {
+fn attach_native_session(
+    extensions: &mut rmcp::model::Extensions,
+    meta: Option<&rmcp::model::MetaObject>,
+) {
     // OpenCode 2 (2.0.4+) sends this on every tools/call, never on
     // initialize. Its transport session is shared per (server, directory).
     let Some(session_id) = meta
-        .get("ai.opencode/sessionID")
+        .and_then(|m| m.get("ai.opencode/sessionID"))
         .and_then(serde_json::Value::as_str)
         .map(str::trim)
         .filter(|id| !id.is_empty())
@@ -8788,7 +8793,7 @@ mod tests {
             meta["user"] = "root".into();
             meta["auth"] = "root".into();
             let meta = serde_json::from_value(meta).unwrap();
-            attach_native_session(&mut extensions, &meta);
+            attach_native_session(&mut extensions, Some(&meta));
             let OptionalParts(parts) = OptionalParts::from_extensions(&extensions);
             let actor = AiMemoryServer::actor_key_from_parts(Some(&parts));
             assert_eq!(actor.user.as_deref(), Some("user:alice"));
@@ -8813,7 +8818,7 @@ mod tests {
                 serde_json::json!({"ai.opencode/sessionID": value, "user": "root"}),
             )
             .unwrap();
-            attach_native_session(&mut extensions, &meta);
+            attach_native_session(&mut extensions, Some(&meta));
             let OptionalParts(parts) = OptionalParts::from_extensions(&extensions);
             let actor = AiMemoryServer::actor_key_from_parts(Some(&parts));
             assert_eq!(actor.user, None);

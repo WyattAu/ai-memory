@@ -41,7 +41,8 @@ use std::collections::HashMap;
 use anyhow::{Context, Result};
 use reqwest::header::{HeaderName, HeaderValue};
 use rmcp::model::{
-    CallToolRequestParams, CallToolResult, ClientJsonRpcMessage, ClientRequest, ErrorCode,
+    CallToolRequestParams, CallToolResponse, CallToolResult, ClientJsonRpcMessage, ClientRequest, ErrorCode,
+    InitializeResult,
     ListToolsResult, PaginatedRequestParams, ServerInfo, ServerJsonRpcMessage,
 };
 use rmcp::service::{RequestContext, RoleClient, RoleServer, ServiceError};
@@ -82,10 +83,11 @@ impl ServerHandler for SessionAwareBridge {
         &self,
         request: CallToolRequestParams,
         _context: RequestContext<RoleServer>,
-    ) -> Result<CallToolResult, McpError> {
+    ) -> Result<CallToolResponse, McpError> {
         self.upstream
             .call_tool(request)
             .await
+            .map(CallToolResponse::from)
             .map_err(upstream_error)
     }
 }
@@ -372,10 +374,14 @@ pub async fn run(config: &Config, args: McpBridgeArgs) -> Result<()> {
             });
         }
     };
-    let server_info = upstream
+    let peer = upstream
         .peer_info()
-        .map(|info| (*info).clone())
         .context("upstream MCP server completed initialization without server info")?;
+    let peer = upstream.peer_info().unwrap();
+    let server_info = InitializeResult::new(peer.capabilities.clone())
+        .with_server_info(peer.server_info.clone().unwrap_or_default())
+        .with_instructions(peer.instructions.clone().unwrap_or_default())
+        .with_protocol_version(peer.protocol_version.clone());
     let bridge = SessionAwareBridge {
         upstream: upstream.peer().clone(),
         server_info,
@@ -488,7 +494,7 @@ mod tests {
             &self,
             request: CallToolRequestParams,
             context: RequestContext<RoleServer>,
-        ) -> Result<CallToolResult, McpError> {
+        ) -> Result<CallToolResponse, McpError> {
             let session = context
                 .extensions
                 .get::<axum::http::request::Parts>()
@@ -496,10 +502,10 @@ mod tests {
                 .and_then(|value| value.to_str().ok())
                 .map(str::to_string);
             *self.seen_session.lock().unwrap() = session;
-            Ok(CallToolResult::success(vec![Content::text(format!(
+            Ok(CallToolResponse::from(CallToolResult::success(vec![Content::text(format!(
                 "echo:{}",
                 request.name
-            ))]))
+            ))])))
         }
     }
 
@@ -631,7 +637,7 @@ mod tests {
                 move || Ok(echo.clone()),
                 LocalSessionManager::default().into(),
                 StreamableHttpServerConfig::default()
-                    .with_stateful_mode(stateful)
+                    .with_legacy_session_mode(stateful)
                     .with_json_response(!stateful),
             );
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -649,9 +655,13 @@ mod tests {
         )
         .unwrap();
         let upstream = ().serve(upstream_transport).await.unwrap();
+        let peer = upstream.peer_info().unwrap();
         let bridge = SessionAwareBridge {
             upstream: upstream.peer().clone(),
-            server_info: upstream.peer_info().map(|info| (*info).clone()).unwrap(),
+            server_info: InitializeResult::new(peer.capabilities.clone())
+                .with_server_info(peer.server_info.clone().unwrap_or_default())
+                .with_instructions(peer.instructions.clone().unwrap_or_default())
+                .with_protocol_version(peer.protocol_version.clone()),
         };
         let (client_io, server_io) = tokio::io::duplex(64 * 1024);
         let downstream_server = tokio::spawn(async move { bridge.serve(server_io).await.unwrap() });

@@ -1613,11 +1613,14 @@ pub async fn run(config: &Config, args: ServeArgs) -> Result<()> {
             let mcp_service = StreamableHttpService::new(
                 move || Ok(server_clone.clone()),
                 LocalSessionManager::default().into(),
-                StreamableHttpServerConfig::default()
-                    .with_cancellation_token(cancel.child_token())
-                    .with_allowed_hosts(config.allowed_hosts.clone())
-                    .with_stateful_mode(args.http_stateful)
-                    .with_json_response(!args.http_stateful),
+                {
+                    let mut http_config = StreamableHttpServerConfig::default()
+                        .with_allowed_hosts(config.allowed_hosts.clone())
+                        .with_legacy_session_mode(args.http_stateful)
+                        .with_json_response(!args.http_stateful);
+                    http_config.cancellation_token = cancel.child_token();
+                    http_config
+                }
             );
             // Shared per-cwd project cache: the hook router owns it; the admin
             // router gets an awaited eviction hook so scope mutations can

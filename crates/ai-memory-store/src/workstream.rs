@@ -1749,7 +1749,7 @@ pub(crate) fn list_operational(
             row.get::<_, Option<i64>>(9)?,
             row.get::<_, Option<i64>>(10)?,
             row.get::<_, Option<i32>>(11)?,
-            row.get::<_, u64>(12)?,
+            row.get::<_, i64>(12).map(|v| u64::try_from(v).unwrap_or(0))?,
             row.get::<_, Option<String>>(13)?,
         ))
     })?;

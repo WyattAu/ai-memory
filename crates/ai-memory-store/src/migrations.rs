@@ -65,21 +65,21 @@ fn repair_known_migration_checksums(conn: &mut rusqlite::Connection) -> StoreRes
     let Some(v62) = runner
         .get_migrations()
         .iter()
-        .find(|migration| migration.version() == V62_VERSION)
+        .find(|migration| migration.version() == V62_VERSION as i32)
     else {
         return Ok(());
     };
     known.push((
-        V62_VERSION,
+        V62_VERSION as i32,
         V62_NAME.to_owned(),
         ORIGINAL_V62_CHECKSUM,
         v62.checksum(),
     ));
     let original_v62 = include_str!("testdata/V62__page_ingestion_windows.pre776.sql");
     known.push((
-        V62_VERSION,
+        V62_VERSION as i32,
         V62_NAME.to_owned(),
-        checksum_for_sql(V62_VERSION, V62_NAME, &original_v62.replace('\n', "\r\n")),
+        checksum_for_sql(V62_VERSION as i32, V62_NAME, &original_v62.replace('\n', "\r\n")),
         v62.checksum(),
     ));
 
@@ -111,7 +111,7 @@ fn crlf_checksum(migration: &refinery::Migration) -> Option<u64> {
     ))
 }
 
-fn checksum_for_sql(version: u32, name: &str, sql: &str) -> u64 {
+fn checksum_for_sql(version: i32, name: &str, sql: &str) -> u64 {
     refinery::Migration::unapplied(&format!("V{version}__{name}"), sql)
         .expect("embedded migration identity must remain valid")
         .checksum()
@@ -122,7 +122,7 @@ fn max_supported_version() -> u32 {
     migrations::runner()
         .get_migrations()
         .iter()
-        .map(refinery::Migration::version)
+        .map(|m| u32::try_from(m.version()).unwrap_or(0))
         .max()
         .unwrap_or(0)
 }
@@ -138,7 +138,7 @@ fn classify_run_error(err: refinery::Error) -> StoreError {
             return StoreError::MigrationHistoryGap { missing: identity };
         }
         let supported = max_supported_version();
-        if migration.version() > supported {
+        if migration.version() > supported as i32 {
             return StoreError::DataSchemaAhead {
                 applied: identity,
                 supported,
@@ -151,7 +151,7 @@ fn classify_run_error(err: refinery::Error) -> StoreError {
 #[cfg(test)]
 pub(crate) fn run_to(conn: &mut rusqlite::Connection, target: u32) -> Result<(), refinery::Error> {
     migrations::runner()
-        .set_target(refinery::Target::Version(target))
+        .set_target(refinery::Target::Version(target as i32))
         .run(conn)?;
     Ok(())
 }
@@ -576,7 +576,7 @@ mod tests {
             ),
             1
         );
-        let ended_observation_count: u64 = conn
+        let ended_observation_count: i64 = conn
             .query_row(
                 "SELECT ended_observation_count FROM sessions WHERE id = ?1",
                 params![session_id.as_bytes()],
@@ -1836,13 +1836,13 @@ mod tests {
     #[test]
     fn original_v62_checksum_matches_the_released_sql() {
         let released_sql = include_str!("testdata/V62__page_ingestion_windows.pre776.sql");
-        let checksum = checksum_for_sql(V62_VERSION, V62_NAME, released_sql);
+        let checksum = checksum_for_sql(V62_VERSION as i32, V62_NAME, released_sql);
 
         assert_eq!(checksum, ORIGINAL_V62_CHECKSUM);
         let embedded = migrations::runner()
             .get_migrations()
             .iter()
-            .find(|migration| migration.version() == V62_VERSION)
+            .find(|migration| migration.version() == V62_VERSION as i32)
             .expect("V62 must remain embedded")
             .checksum();
         assert_ne!(
@@ -1880,7 +1880,7 @@ mod tests {
         let v62 = runner
             .get_migrations()
             .iter()
-            .find(|migration| migration.version() == V62_VERSION)
+            .find(|migration| migration.version() == V62_VERSION as i32)
             .unwrap();
         let current_checksum = v62.checksum();
         assert_ne!(current_checksum, ORIGINAL_V62_CHECKSUM);
@@ -1945,7 +1945,7 @@ mod tests {
         assert_eq!(repaired, current_checksum.to_string());
 
         let original_crlf = checksum_for_sql(
-            V62_VERSION,
+            V62_VERSION as i32,
             V62_NAME,
             &include_str!("testdata/V62__page_ingestion_windows.pre776.sql").replace('\n', "\r\n"),
         );
@@ -2017,7 +2017,7 @@ mod tests {
             .map(refinery::Migration::version)
             .unwrap();
         let mut conn = Connection::open_in_memory().unwrap();
-        run_to(&mut conn, coordinate_version - 1).unwrap();
+        run_to(&mut conn, u32::try_from(coordinate_version - 1).unwrap_or(0)).unwrap();
         let workspace_id = [8_u8; 16];
         let project_id = [9_u8; 16];
         conn.execute(
@@ -2063,7 +2063,7 @@ mod tests {
             .expect("the project_identity migration is embedded");
 
         let mut conn = Connection::open_in_memory().unwrap();
-        run_to(&mut conn, identity_version - 1).unwrap();
+        run_to(&mut conn, u32::try_from(identity_version - 1).unwrap_or(0)).unwrap();
         let workspace_id = [7_u8; 16];
         conn.execute(
             "INSERT INTO workspaces (id, name, created_at) VALUES (?1, 'acme', 1)",

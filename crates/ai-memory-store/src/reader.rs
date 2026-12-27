@@ -5659,7 +5659,12 @@ impl ReaderPool {
                         project_id.as_bytes(),
                         agent,
                     ],
-                    |row| Ok((row.get(0)?, row.get(1)?)),
+                    |row| {
+                        Ok((
+                            row.get::<_, Option<i64>>(0)?,
+                            u64::try_from(row.get::<_, i64>(1)?).unwrap_or(0),
+                        ))
+                    },
                 )
                 .optional()?;
             let Some((ended_at, ended_observation_count)) = end_state else {
@@ -5672,7 +5677,7 @@ impl ReaderPool {
             let current_observation_count: u64 = conn.query_row(
                 "SELECT COUNT(*) FROM observations WHERE session_id = ?1",
                 params![session_id.as_bytes()],
-                |row| row.get(0),
+                |row| row.get::<_, i64>(0).map(|v| u64::try_from(v).unwrap_or(0)),
             )?;
             if current_observation_count > ended_observation_count {
                 Ok(SessionEndDisposition::ReEndWithNewWork)
@@ -7223,7 +7228,7 @@ impl ReaderPool {
                 params![
                     workspace_id.as_bytes(),
                     project_id.as_bytes(),
-                    u64::try_from(limit).unwrap_or(u64::MAX),
+                    i64::try_from(limit).unwrap_or(i64::MAX),
                 ],
                 |row| {
                     let id: Vec<u8> = row.get(0)?;
@@ -8675,7 +8680,7 @@ impl ReaderPool {
     /// Propagates any SQL or pool error.
     pub async fn snapshot_to(&self, dest_path: PathBuf) -> StoreResult<()> {
         self.with_conn(move |conn| {
-            conn.backup(rusqlite::DatabaseName::Main, &dest_path, None)
+            conn.backup("main", &dest_path, None)
                 .map_err(StoreError::from)
         })
         .await
@@ -10845,17 +10850,20 @@ impl ReaderPool {
                     (SELECT COUNT(*) FROM audit_log)",
                 [],
                 |row| {
+                    let g = |i: usize| -> u64 {
+                        u64::try_from(row.get::<_, i64>(i).unwrap_or(0)).unwrap_or(0)
+                    };
                     Ok(ReindexTargetStatus {
-                        workspaces: row.get(0)?,
-                        projects: row.get(1)?,
-                        pages: row.get(2)?,
-                        links: row.get(3)?,
-                        page_embeddings: row.get(4)?,
-                        sessions: row.get(5)?,
-                        observations: row.get(6)?,
-                        handoffs: row.get(7)?,
-                        users: row.get(8)?,
-                        audit_log: row.get(9)?,
+                        workspaces: g(0),
+                        projects: g(1),
+                        pages: g(2),
+                        links: g(3),
+                        page_embeddings: g(4),
+                        sessions: g(5),
+                        observations: g(6),
+                        handoffs: g(7),
+                        users: g(8),
+                        audit_log: g(9),
                     })
                 },
             )?)

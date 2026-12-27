@@ -3196,8 +3196,8 @@ fn export_opencode_range(
             ));
         }
         let updated = row.get::<_, i64>(1)?;
-        let message_len = row.get::<_, usize>(2)?;
-        let part_len = row.get::<_, usize>(3)?;
+        let message_len = usize::try_from(row.get::<_, i64>(2)?).unwrap_or(0);
+        let part_len = usize::try_from(row.get::<_, i64>(3)?).unwrap_or(0);
         enforce_parse_bounds(
             &events,
             &mut checked_events,
@@ -3303,7 +3303,7 @@ fn export_crush_range(
                 "native transcript exceeds the {MAX_SOURCE_RECORDS} source-record limit"
             ));
         }
-        let parts_len = row.get::<_, usize>(2)?;
+        let parts_len = usize::try_from(row.get::<_, i64>(2)?).unwrap_or(0);
         enforce_parse_bounds(
             &events,
             &mut checked_events,
@@ -5463,7 +5463,7 @@ fn export_opencode2_range(
                 "native transcript exceeds the {MAX_SOURCE_RECORDS} source-record limit"
             ));
         }
-        let data_len = row.get::<_, usize>(3)?;
+        let data_len = usize::try_from(row.get::<_, i64>(3)?).unwrap_or(0);
         enforce_parse_bounds(
             &events,
             &mut checked_events,

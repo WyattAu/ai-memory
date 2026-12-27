@@ -53,7 +53,7 @@ async fn upstream() -> (String, tokio::task::JoinHandle<()>) {
         || Ok(OneTool),
         LocalSessionManager::default().into(),
         StreamableHttpServerConfig::default()
-            .with_stateful_mode(false)
+            .with_legacy_session_mode(false)
             .with_json_response(true),
     );
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
