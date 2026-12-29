@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-26T21:04:22Z",
-    "commit": "be1cb74b0",
+    "collected_at": "2026-12-29T05:02:20Z",
+    "commit": "e9e54913f",
     "families": {
       "bench": {
         "data": {
@@ -11,14 +11,14 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-26T21:04:21Z",
+        "updated_at": "2026-12-29T05:02:09Z",
         "ver": 1
       },
       "cargo": {
         "data": {
           "crate": "ai-memory",
-          "downloads": 675,
-          "downloads_recent": 111,
+          "downloads": 677,
+          "downloads_recent": 109,
           "source": "https://crates.io/crates/ai-memory",
           "status": "ok",
           "version_local": "3.2.4",
@@ -27,23 +27,23 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-26T21:04:16Z",
+        "updated_at": "2026-12-29T05:02:05Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": null,
-          "pass_rate": 0.75,
+          "pass_rate": 0.875,
           "repo": "WyattAu/ai-memory",
-          "runs_completed": 4,
-          "runs_success": 3,
+          "runs_completed": 8,
+          "runs_success": 7,
           "source": "https://github.com/WyattAu/ai-memory/actions",
           "status": "ok",
           "window_days": 30
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-26T21:04:17Z",
+        "updated_at": "2026-12-29T05:02:06Z",
         "ver": 1
       },
       "code": {
@@ -51,16 +51,16 @@
           "edition": "2024",
           "features": 0,
           "files": 529,
-          "lines": 547421,
+          "lines": 547449,
           "msrv": "1.95",
           "source": "source scan + Cargo.toml",
           "status": "ok",
           "unsafe_blocks": 48,
-          "unwrap_expect": 26193
+          "unwrap_expect": 26194
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-26T21:04:20Z",
+        "updated_at": "2026-12-29T05:02:08Z",
         "ver": 1
       },
       "competitors": {
@@ -69,7 +69,7 @@
             {
               "crate": "ai-memory",
               "direct_deps": 0,
-              "downloads": 675,
+              "downloads": 677,
               "github": "WyattAu/ai-memory",
               "license": "MIT",
               "msrv": "n/a",
@@ -86,7 +86,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-26T21:04:21Z",
+        "updated_at": "2026-12-29T05:02:09Z",
         "ver": 1
       },
       "docs": {
@@ -100,34 +100,42 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-26T21:04:21Z",
+        "updated_at": "2026-12-29T05:02:09Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 2423,
+          "commits_90d": 2306,
           "contributors": 202,
-          "last_commit_age_days": 5,
+          "last_commit_age_days": 1,
           "source": "git log/shortlog/tag",
           "status": "ok",
           "tags": 176
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-26T21:04:21Z",
+        "updated_at": "2026-12-29T05:02:09Z",
         "ver": 1
       },
       "graph": {
         "data": {
-          "deps_direct": 68,
-          "duplicate_crates": 31,
+          "deps_direct": 69,
+          "duplicate_crates": 39,
           "duplicates": [
             {
               "crate": "base64",
               "versions": 3
             },
             {
+              "crate": "block-buffer",
+              "versions": 2
+            },
+            {
               "crate": "cpufeatures",
+              "versions": 2
+            },
+            {
+              "crate": "crypto-common",
               "versions": 2
             },
             {
@@ -140,6 +148,10 @@
             },
             {
               "crate": "darling_macro",
+              "versions": 2
+            },
+            {
+              "crate": "digest",
               "versions": 2
             },
             {
@@ -156,7 +168,15 @@
             },
             {
               "crate": "hashbrown",
-              "versions": 4
+              "versions": 3
+            },
+            {
+              "crate": "jiff",
+              "versions": 2
+            },
+            {
+              "crate": "jiff-static",
+              "versions": 2
             },
             {
               "crate": "r-efi",
@@ -171,45 +191,25 @@
               "versions": 3
             },
             {
+              "crate": "serde_spanned",
+              "versions": 2
+            },
+            {
+              "crate": "sha2",
+              "versions": 2
+            },
+            {
               "crate": "syn",
               "versions": 2
-            },
-            {
-              "crate": "thiserror",
-              "versions": 2
-            },
-            {
-              "crate": "thiserror-impl",
-              "versions": 2
-            },
-            {
-              "crate": "toml_datetime",
-              "versions": 2
-            },
-            {
-              "crate": "toml_edit",
-              "versions": 2
-            },
-            {
-              "crate": "windows-link",
-              "versions": 2
-            },
-            {
-              "crate": "windows-result",
-              "versions": 2
-            },
-            {
-              "crate": "windows-sys",
-              "versions": 4
             }
           ],
-          "lock_packages": 522,
+          "lock_packages": 535,
           "source": "Cargo.lock",
           "status": "ok"
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-26T21:04:21Z",
+        "updated_at": "2026-12-29T05:02:09Z",
         "ver": 1
       },
       "platform": {
@@ -228,7 +228,35 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-26T21:04:20Z",
+        "updated_at": "2026-12-29T05:02:08Z",
+        "ver": 1
+      },
+      "progress": {
+        "data": {
+          "files": 529,
+          "fixme": 0,
+          "hack": 0,
+          "lines": 547449,
+          "open_issues": 0,
+          "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+          "status": "ok",
+          "todo": 1
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.progress",
+        "updated_at": "2026-12-29T05:02:10Z",
+        "ver": 1
+      },
+      "secrets": {
+        "data": {
+          "findings": 13,
+          "source": "gitleaks detect over working tree",
+          "status": "ok",
+          "tool": "gitleaks"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.secrets",
+        "updated_at": "2026-12-29T05:02:19Z",
         "ver": 1
       },
       "security": {
@@ -238,60 +266,15 @@
               "id": "RUSTSEC-2026-0459",
               "package": "libsqlite3-sys",
               "title": "`libsqlite3-sys` via C SQLite CVE-2026-119375"
-            },
-            {
-              "id": "RUSTSEC-2026-0418",
-              "package": "libz-sys",
-              "title": "libz-sys build script leaks environment variables in the build directory"
-            },
-            {
-              "id": "RUSTSEC-2026-0544",
-              "package": "libz-sys",
-              "title": "libz-sys: heap buffer overflow"
-            },
-            {
-              "id": "RUSTSEC-2026-0538",
-              "package": "quinn-udp",
-              "title": "Receive loop can spin after a truncated datagram"
-            },
-            {
-              "id": "RUSTSEC-2026-0457",
-              "package": "rmcp",
-              "title": "OAuth client SSRF filter checks host strings, not resolved addresses"
-            },
-            {
-              "id": "RUSTSEC-2026-0462",
-              "package": "rmcp",
-              "title": "Unbounded response body buffering in Streamable HTTP clients"
-            },
-            {
-              "id": "RUSTSEC-2026-0649",
-              "package": "serde_json",
-              "title": "Deserializing RawValue from Map skips JSON validation"
-            },
-            {
-              "id": "RUSTSEC-2026-0650",
-              "package": "serde_json",
-              "title": "Parsing Value from untrusted input can overflow stack"
-            },
-            {
-              "id": "RUSTSEC-2026-0659",
-              "package": "serde_json",
-              "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
-            },
-            {
-              "id": "RUSTSEC-2026-0592",
-              "package": "url",
-              "title": "Stack overflow in `Url::origin()` on nested `blob:` URLs"
             }
           ],
-          "advisories_open": 10,
+          "advisories_open": 1,
           "source": "cargo audit (ai-memory)",
           "status": "ok"
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-26T21:04:20Z",
+        "updated_at": "2026-12-29T05:02:07Z",
         "ver": 1
       },
       "size": {
@@ -301,11 +284,212 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-26T21:04:21Z",
+        "updated_at": "2026-12-29T05:02:09Z",
         "ver": 1
       }
     },
-    "history": {},
+    "history": {
+      "cargo.downloads": [
+        {
+          "ts": "2026-12-26T20:12:27Z",
+          "value": 675.0
+        },
+        {
+          "ts": "2026-12-27T05:03:14Z",
+          "value": 677.0
+        },
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 677.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 677.0
+        }
+      ],
+      "ci.pass_rate.30d": [
+        {
+          "ts": "2026-12-26T20:12:27Z",
+          "value": 0.75
+        },
+        {
+          "ts": "2026-12-27T05:03:14Z",
+          "value": 0.8
+        },
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 0.857
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 0.875
+        }
+      ],
+      "ci.runs_completed.30d": [
+        {
+          "ts": "2026-12-26T20:12:27Z",
+          "value": 4.0
+        },
+        {
+          "ts": "2026-12-27T05:03:14Z",
+          "value": 5.0
+        },
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 7.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 8.0
+        }
+      ],
+      "code.files": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 529.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 529.0
+        }
+      ],
+      "code.lines": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 547422.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 547449.0
+        }
+      ],
+      "code.unsafe_blocks": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 48.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 48.0
+        }
+      ],
+      "code.unwraps": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 26193.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 26194.0
+        }
+      ],
+      "graph.deps_direct": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 69.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 69.0
+        }
+      ],
+      "graph.duplicate_crates": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 31.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 39.0
+        }
+      ],
+      "graph.lock_packages": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 523.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 535.0
+        }
+      ],
+      "progress.fixme": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 0.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 0.0
+        }
+      ],
+      "progress.open_issues": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 0.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 0.0
+        }
+      ],
+      "progress.todo": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 1.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 1.0
+        }
+      ],
+      "security.advisories.open": [
+        {
+          "ts": "2026-12-26T20:12:27Z",
+          "value": 10.0
+        },
+        {
+          "ts": "2026-12-27T05:03:14Z",
+          "value": 10.0
+        },
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 8.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 1.0
+        }
+      ],
+      "security.secrets_found": [
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 13.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 13.0
+        }
+      ],
+      "workspace.crate_count": [
+        {
+          "ts": "2026-12-26T20:12:27Z",
+          "value": 1.0
+        },
+        {
+          "ts": "2026-12-27T05:03:14Z",
+          "value": 1.0
+        },
+        {
+          "ts": "2026-12-27T06:02:55Z",
+          "value": 1.0
+        },
+        {
+          "ts": "2026-12-28T05:02:31Z",
+          "value": 1.0
+        }
+      ]
+    },
     "metrics": [
       {
         "label": "measured",
@@ -319,7 +503,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/ai-memory",
         "unit": "count",
-        "value": 675
+        "value": 677
       },
       {
         "label": "measured",
@@ -333,21 +517,105 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/ai-memory/actions",
         "unit": "ratio",
-        "value": 0.75
+        "value": 0.875
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/ai-memory/actions",
         "unit": "count",
-        "value": 4
+        "value": 8
       },
       {
         "label": "measured",
         "name": "security.advisories.open",
         "source": "cargo audit",
         "unit": "count",
-        "value": 10
+        "value": 1
+      },
+      {
+        "label": "measured",
+        "name": "code.lines",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 547449
+      },
+      {
+        "label": "measured",
+        "name": "code.files",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 529
+      },
+      {
+        "label": "measured",
+        "name": "code.unsafe_blocks",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 48
+      },
+      {
+        "label": "measured",
+        "name": "code.unwraps",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 26194
+      },
+      {
+        "label": "measured",
+        "name": "code.msrv",
+        "source": "Cargo.toml",
+        "unit": "text",
+        "value": "1.95"
+      },
+      {
+        "label": "measured",
+        "name": "graph.lock_packages",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 535
+      },
+      {
+        "label": "measured",
+        "name": "graph.deps_direct",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 69
+      },
+      {
+        "label": "measured",
+        "name": "graph.duplicate_crates",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 39
+      },
+      {
+        "label": "measured",
+        "name": "progress.todo",
+        "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+        "unit": "count",
+        "value": 1
+      },
+      {
+        "label": "measured",
+        "name": "progress.fixme",
+        "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "progress.open_issues",
+        "source": "GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "security.secrets_found",
+        "source": "gitleaks detect",
+        "unit": "count",
+        "value": 13
       }
     ],
     "repo": "ai-memory",
@@ -355,6 +623,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-26T21:04:22Z",
+  "updated_at": "2026-12-29T05:02:20Z",
   "ver": 1
 }
