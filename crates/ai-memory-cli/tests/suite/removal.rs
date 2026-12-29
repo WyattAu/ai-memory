@@ -17,6 +17,21 @@ fn bin() -> &'static str {
     env!("CARGO_BIN_EXE_ai-memory")
 }
 
+
+/// The repo's hooks bundle: the fleet's shared CARGO_TARGET_DIR lives
+/// outside the repo, so exe-relative hooks-dir discovery fails in tests
+/// (inc-piped-build... no: inc-fleet-target-dir). Tests pass the bundle
+/// explicitly.
+pub(crate) fn repo_hooks_dir() -> &'static str {
+    concat!(env!("CARGO_MANIFEST_DIR"), "/../../hooks")
+}
+
+/// The workspace root: where the hooks bundle and every exe-relative
+/// guess actually live under the fleet's shared CARGO_TARGET_DIR.
+pub(crate) fn repo_root() -> &'static str {
+    concat!(env!("CARGO_MANIFEST_DIR"), "/../..")
+}
+
 fn command_with_home(home: &Path) -> Command {
     let mut command = Command::new(bin());
     let config_home = home.join(".config");
@@ -101,7 +116,7 @@ fn install_then_uninstall_round_trip_claude_hooks() {
 
     // Install ai-memory hooks for Claude Code.
     let status = command_with_home(home.path())
-        .args(["install-hooks", "--agent", "claude-code", "--apply"])
+        .args(["install-hooks", "--agent", "claude-code", "--apply", "--hooks-dir", repo_hooks_dir()])
         .status()
         .unwrap();
     assert!(status.success(), "install-hooks failed");
@@ -170,6 +185,8 @@ fn project_scope_install_then_uninstall_round_trip_claude_hooks() {
         command_with_home(home.path())
             .args([
                 "install-hooks",
+                "--hooks-dir",
+                repo_hooks_dir(),
                 "--agent",
                 "claude-code",
                 "--scope",
@@ -310,6 +327,8 @@ fn project_scope_preview_withholds_the_bearer_token() {
         let output = command_with_home(home.path())
             .args([
                 "install-hooks",
+                "--hooks-dir",
+                repo_hooks_dir(),
                 "--agent",
                 "claude-code",
                 "--scope",
@@ -367,7 +386,7 @@ fn relocated_claude_uninstall_sweeps_active_and_legacy_installs() {
 
     for relocate in [false, true] {
         for args in [
-            &["install-hooks", "--agent", "claude-code", "--apply"][..],
+            &["install-hooks", "--agent", "claude-code", "--apply", "--hooks-dir", repo_hooks_dir()][..],
             &["install-mcp", "--client", "claude-code", "--apply"][..],
             &[
                 "install-skills",
@@ -529,6 +548,8 @@ fn omp_install_and_uninstall_follow_pi_config_dir() {
     run(&["install-mcp", "--client", "omp", "--apply"]);
     run(&[
         "install-hooks",
+                "--hooks-dir",
+                repo_hooks_dir(),
         "--agent",
         "omp",
         "--apply",
@@ -753,6 +774,8 @@ fn profiled_omp_uninstall_sweeps_profile_default_and_legacy() {
     let work = Path::new("work");
     let install_hooks = [
         "install-hooks",
+                "--hooks-dir",
+                repo_hooks_dir(),
         "--agent",
         "omp",
         "--apply",
@@ -2373,7 +2396,7 @@ fn uninstall_keeps_the_hook_bearer_unless_hooks_are_removed() {
         );
     };
     run(&["install-mcp", "--client", "claude-code", "--apply"]);
-    run(&["install-hooks", "--agent", "claude-code", "--apply"]);
+    run(&["install-hooks", "--agent", "claude-code", "--apply", "--hooks-dir", repo_hooks_dir()]);
     let data = home.path().join(".ai-memory-data");
     let bearer = [data.join("auth-token"), data.join("auth-header")];
     for path in &bearer {
@@ -2425,7 +2448,7 @@ fn an_explicit_bridge_key_is_stored_and_outlives_only_hooks_removal() {
         KEY,
         "--apply",
     ]);
-    run(&["install-hooks", "--agent", "claude-code", "--apply"]);
+    run(&["install-hooks", "--agent", "claude-code", "--apply", "--hooks-dir", repo_hooks_dir()]);
     let claude = std::fs::read_to_string(home.path().join(".claude.json")).unwrap();
     assert!(
         !claude.contains(KEY),

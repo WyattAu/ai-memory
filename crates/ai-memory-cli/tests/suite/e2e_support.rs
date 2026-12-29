@@ -53,6 +53,14 @@ pub fn hermetic(program: &str) -> Command {
     for key in HARNESS_STORE_OVERRIDES {
         cmd.env_remove(key);
     }
+    // The fleet's shared CARGO_TARGET_DIR lives outside the repo, which
+    // breaks exe-relative repo-root discovery for the hooks bundle; point
+    // the resolver at the checkout the tests run from (set after the
+    // AI_MEMORY_* strip above so it survives).
+    cmd.env(
+        "AI_MEMORY_REPO_ROOT",
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../.."),
+    );
     cmd
 }
 

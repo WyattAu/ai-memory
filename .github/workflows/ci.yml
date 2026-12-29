@@ -18,3 +18,15 @@ jobs:
     with:
       tier: c            # onboarding tier — informational coverage; promote to b once measured
       all-features: true
+
+  tailwind-freshness:
+    name: tailwind stylesheet freshness
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+      - name: Regenerate the vendored stylesheet (fails on stale input.css)
+        run: TAILWIND_BUILD=1 cargo build --locked -p ai-memory-web
+      - name: Fail when the vendored stylesheet is stale
+        run: git diff --exit-code -- crates/ai-memory-web/static/tailwind.css

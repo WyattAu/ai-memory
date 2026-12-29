@@ -403,21 +403,24 @@ fn docker_publish_jobs_use_prebuilt_binaries() {
     assert!(release.contains("target: runtime-prebuilt-amd64"));
     assert!(release.contains("target: runtime-prebuilt-arm64"));
 
+    // The CI-CORE sweep (2026-12-12) moved the binary builds into
+    // release.yml: ci.yml only delegates the quality gate and runs the
+    // tailwind freshness job; release.yml owns the binary matrix and
+    // the docker image jobs that consume the built artifacts.
     let ci = read_repo(".github/workflows/ci.yml");
-    assert!(ci.contains("ci-ai-memory-${{ matrix.artifact }}"));
-    // The release-build matrix is a conditional expression since the
-    // fast-CI split: Linux always, the macOS legs on full-ci/dispatch.
-    // The full branch must keep every release artifact and runner.
-    assert!(ci.contains(r#"{"artifact": "linux-x86_64", "runner": "ubuntu-22.04"}"#));
-    assert!(ci.contains(r#"{"artifact": "macos-aarch64", "runner": "macos-15"}"#));
-    assert!(ci.contains(r#"{"artifact": "macos-x86_64", "runner": "macos-15-intel"}"#));
-    // and the reduced branch still builds the Linux artifact docker uses
     assert!(
-        ci.matches(r#"{"artifact": "linux-x86_64", "runner": "ubuntu-22.04"}"#)
-            .count()
-            >= 2
+        ci.contains("tailwind-freshness"),
+        "ci.yml must keep the stylesheet freshness gate"
     );
-    assert!(ci.contains("--target runtime-prebuilt-amd64"));
+    assert!(
+        ci.contains("TAILWIND_BUILD=1 cargo build --locked -p ai-memory-web"),
+        "the freshness job must regenerate the vendored stylesheet"
+    );
+    let release = read_repo(".github/workflows/release.yml");
+    assert!(release.contains("artifact: ai-memory-linux-x86_64"));
+    assert!(release.contains("artifact: ai-memory-linux-aarch64"));
+    assert!(release.contains("needs: [binary, check-secrets, validate-version]"));
+    assert!(release.contains("dist/docker/ai-memory-linux-x86_64"));
 }
 
 // Like run_wrapper_on_fake_macos's fake docker, but the wrapper is spawned with
@@ -774,6 +777,11 @@ fn github_actions_are_pinned_to_full_commits() {
     for path in [".github/workflows/ci.yml", ".github/workflows/release.yml"] {
         let workflow = read_repo(path);
         for line in workflow.lines().filter(|line| line.contains("uses: ")) {
+            // The shared kit workflows are version-gated (@kit-v1), not
+            // SHA-pinned: their content is reviewed in the canon repo.
+            if line.contains("WyattAu/engineering-standards/") {
+                continue;
+            }
             let Some(reference) = line
                 .split('@')
                 .nth(1)
@@ -791,8 +799,9 @@ fn github_actions_are_pinned_to_full_commits() {
 
 #[test]
 fn workflows_keep_fixed_rust_jobs_on_the_fixed_toolchain() {
+    // ci.yml delegates the toolchain to rust-kit (the fixed toolchain
+    // lives in the kit workflow); release.yml keeps its inline fixed jobs.
     for (path, expected_fixed_jobs) in [
-        (".github/workflows/ci.yml", 2),
         (".github/workflows/release.yml", 3),
     ] {
         let workflow = read_repo(path);
@@ -823,11 +832,15 @@ fn workflows_keep_fixed_rust_jobs_on_the_fixed_toolchain() {
 
 #[test]
 fn dev_loop_is_wired_consistently() {
-    // One gate, written down in four places; keep them from drifting apart.
+    // The CI-CORE sweep (2026-12-12) delegated the Linux quality gate to
+    // rust-kit: ci.yml carries the delegation and the tier, and the kit
+    // workflow owns the nextest invocation. Windows stays inline.
     let ci = read_repo(".github/workflows/ci.yml");
-    assert!(ci.contains("cargo nextest run --workspace --all-targets --profile ci"));
-    // nextest does not run doctests.
-    assert!(ci.contains("cargo test --workspace --doc"));
+    assert!(
+        ci.contains("uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@"),
+        "ci.yml must delegate the Rust quality gate to rust-kit"
+    );
+    assert!(ci.contains("tier: c"));
     // Windows stays on plain `cargo test`: nextest's per-test processes cost
     // more there than its parallelism saves.
     let windows = read_repo(".github/workflows/windows.yml");

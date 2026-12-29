@@ -6539,6 +6539,15 @@ fn hook_source_candidates(
 }
 
 fn repo_root_guess() -> Option<PathBuf> {
+    // Tests (and any out-of-repo target layout) point the resolver at the
+    // checkout explicitly; the exe-relative guess assumes target/{debug,
+    // release} inside the repo, which shared CARGO_TARGET_DIR layouts break.
+    if let Some(root) = std::env::var_os("AI_MEMORY_REPO_ROOT") {
+        let p = PathBuf::from(root);
+        if p.is_dir() {
+            return Some(p);
+        }
+    }
     repo_root_from_exe(&current_exe_resolved()?)
 }
 
