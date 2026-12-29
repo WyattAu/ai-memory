@@ -1,0 +1,11 @@
+# ai-memory
+
+> <!-- ai-memory:start -->
+
+- [CHANGELOG.md](CHANGELOG.md)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [Cargo.toml](Cargo.toml)
+- [DATA_HANDLING.md](DATA_HANDLING.md)
+- [INSTALL_FOR_AGENTS.md](INSTALL_FOR_AGENTS.md)
+- [REQUIREMENTS.md](REQUIREMENTS.md)
+- [docs](docs/)

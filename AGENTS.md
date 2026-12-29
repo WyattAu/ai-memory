@@ -830,3 +830,16 @@ Additional boundary rules:
   ChatGPT/Grok desktop, Zed): verified per-app mechanics, capture/dedup
   design, installer + CLI coexistence. Reconciles RFC #878; read before
   any desktop-capture or tray/installer work.
+
+
+## Where the truth lives
+
+| Concern | File |
+|---|---|
+| Requirements | `REQUIREMENTS.md` |
+| Data handling policy | `DATA_HANDLING.md` |
+| Agent install guide | `INSTALL_FOR_AGENTS.md` |
+| Changelog | `CHANGELOG.md` |
+| Contributing guide | `CONTRIBUTING.md` |
+| Crate manifest | `Cargo.toml` |
+| Documentation | `docs/` |
