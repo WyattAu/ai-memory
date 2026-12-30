@@ -24,15 +24,15 @@ use ai_memory_wiki::{Wiki, WikiError, WritePageRequest};
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{
-    CallToolResponse, CallToolResult, ContentBlock as Content, Implementation, ListToolsResult,
-    MetaObject,
-    PaginatedRequestParams, ProtocolVersion, ServerCapabilities, ServerInfo, Tool,
+    CallToolResult, ContentBlock as Content, Implementation, ListToolsResult,
+    PaginatedRequestParams, ProtocolVersion, ServerCapabilities, ServerConfig, Tool,
 };
 use rmcp::service::RequestContext;
 use rmcp::{
     ErrorData as McpError, RoleServer, ServerHandler, schemars, tool, tool_handler, tool_router,
 };
 use serde::{Deserialize, Serialize};
+use units::time;
 
 const HANDOFF_SUMMARY_MAX_CHARS: usize = 3_000;
 const HANDOFF_ITEM_MAX_CHARS: usize = 1_500;
@@ -161,7 +161,7 @@ fn push_handoff_omission_marker(
     out.push(marker);
 }
 
-/// Instructions surfaced to clients via `ServerInfo`. Sent on every
+/// Instructions surfaced to clients via `ServerConfig`. Sent on every
 /// MCP handshake so Claude Code / Codex / OpenCode see this in their
 /// session preamble. Maps conversational triggers to tool names so
 /// the agent can route natural-language requests without the user
@@ -1068,11 +1068,12 @@ struct AnsweredScope {
 }
 
 /// Microseconds in one UTC day, for `client_activity` bucketing.
-const US_PER_DAY: i64 = 86_400_000_000;
+const US_PER_DAY: i64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
 /// How long buffered client-activity counts may age before a background
 /// task flushes them to the store. Counts inside the window are lost on
 /// process exit; failed writes stay bounded in memory and retry.
-const CLIENT_ACTIVITY_FLUSH: std::time::Duration = std::time::Duration::from_secs(60);
+const CLIENT_ACTIVITY_FLUSH: std::time::Duration =
+    std::time::Duration::from_secs(time::SECS_PER_MINUTE);
 
 type ClientActivityEntry = (String, i64, u32, u32);
 
@@ -2909,7 +2910,7 @@ impl AiMemoryServer {
                 .await
                 .map_err(|e| McpError::internal_error(e.to_string(), None))?;
             let timings = fts_started.map(|started| ai_memory_store::StreamTimings {
-                fts_ms: Some(started.elapsed().as_secs_f64() * 1000.0),
+                fts_ms: Some(started.elapsed().as_secs_f64() * time::MILLIS_PER_SECOND as f64),
                 ..Default::default()
             });
             return ok_json(&MemoryQueryResponse {
@@ -3048,7 +3049,8 @@ impl AiMemoryServer {
         let rerank_started = (explain && self.rerank.is_some()).then(std::time::Instant::now);
         let hits = self.rerank_hits(&args.query, hits, limit).await;
         if let (Some(timings), Some(started)) = (timings.as_mut(), rerank_started) {
-            timings.rerank_ms = Some(started.elapsed().as_secs_f64() * 1000.0);
+            timings.rerank_ms =
+                Some(started.elapsed().as_secs_f64() * time::MILLIS_PER_SECOND as f64);
         }
         let bump_actor = Self::bump_actor_from_parts(&parts);
         self.spawn_access_bump(
@@ -6863,14 +6865,14 @@ fn hex_to_sha256(hex: &str) -> Result<[u8; 32], String> {
 
 #[tool_handler]
 impl ServerHandler for AiMemoryServer {
-    fn get_info(&self) -> ServerInfo {
+    fn get_info(&self) -> ServerConfig {
         // `Implementation::from_build_env()` reads CARGO_PKG_NAME/VERSION
         // from *rmcp's* compilation unit, not ours. Patch the fields
         // post-construction so the wire protocol surfaces "ai-memory".
         let mut implementation = Implementation::from_build_env();
         implementation.name = "ai-memory".into();
         implementation.version = env!("CARGO_PKG_VERSION").into();
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(implementation)
             .with_protocol_version(ProtocolVersion::V_2024_11_05)
             .with_instructions(MEMORY_INSTRUCTIONS.to_string())
@@ -7319,7 +7321,7 @@ fn restricted_schema_flavor(query: &str) -> Option<SchemaDialect> {
 /// queries flooded the single writer actor with redundant M8 reinforcement
 /// writes. One bump per minute is ample resolution for a signal that feeds
 /// day/week-scale retention scoring.
-const ACCESS_BUMP_COOLDOWN: Duration = Duration::from_secs(60);
+const ACCESS_BUMP_COOLDOWN: Duration = Duration::from_secs(time::SECS_PER_MINUTE);
 
 /// Throttle bookkeeping for access-count bumps, keyed by page AND operator.
 ///
@@ -7623,7 +7625,7 @@ fn explore_gap_from_snapshot(s: &ai_memory_store::BriefingSnapshot) -> ExploreGa
         };
     };
     let delta_us = jiff::Timestamp::now().as_microsecond() - last_ts.as_microsecond();
-    let hours = (delta_us as f64) / 1_000_000.0 / 3600.0;
+    let hours = (delta_us as f64) / time::MICROS_PER_SECOND as f64 / time::SECS_PER_HOUR as f64;
     let (bucket, description) = if hours < 1.0 {
         (
             "fresh",

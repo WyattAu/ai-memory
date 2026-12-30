@@ -801,9 +801,7 @@ fn github_actions_are_pinned_to_full_commits() {
 fn workflows_keep_fixed_rust_jobs_on_the_fixed_toolchain() {
     // ci.yml delegates the toolchain to rust-kit (the fixed toolchain
     // lives in the kit workflow); release.yml keeps its inline fixed jobs.
-    for (path, expected_fixed_jobs) in [
-        (".github/workflows/release.yml", 3),
-    ] {
+    for (path, expected_fixed_jobs) in [(".github/workflows/release.yml", 3)] {
         let workflow = read_repo(path);
         let lines = workflow.lines().collect::<Vec<_>>();
         let mut fixed_jobs = 0;

@@ -41,9 +41,8 @@ use std::collections::HashMap;
 use anyhow::{Context, Result};
 use reqwest::header::{HeaderName, HeaderValue};
 use rmcp::model::{
-    CallToolRequestParams, CallToolResponse, CallToolResult, ClientJsonRpcMessage, ClientRequest, ErrorCode,
-    InitializeResult,
-    ListToolsResult, PaginatedRequestParams, ServerInfo, ServerJsonRpcMessage,
+    CallToolRequestParams, CallToolResponse, ClientJsonRpcMessage, ClientRequest, ErrorCode,
+    InitializeResult, ListToolsResult, PaginatedRequestParams, ServerConfig, ServerJsonRpcMessage,
 };
 use rmcp::service::{RequestContext, RoleClient, RoleServer, ServiceError};
 use rmcp::transport::async_rw::AsyncRwTransport;
@@ -60,11 +59,11 @@ const ACTOR_SESSION_HEADER: HeaderName = HeaderName::from_static("x-memory-actor
 #[derive(Clone)]
 struct SessionAwareBridge {
     upstream: Peer<RoleClient>,
-    server_info: ServerInfo,
+    server_info: ServerConfig,
 }
 
 impl ServerHandler for SessionAwareBridge {
-    fn get_info(&self) -> ServerInfo {
+    fn get_info(&self) -> ServerConfig {
         self.server_info.clone()
     }
 
@@ -377,7 +376,6 @@ pub async fn run(config: &Config, args: McpBridgeArgs) -> Result<()> {
     let peer = upstream
         .peer_info()
         .context("upstream MCP server completed initialization without server info")?;
-    let peer = upstream.peer_info().unwrap();
     let server_info = InitializeResult::new(peer.capabilities.clone())
         .with_server_info(peer.server_info.clone().unwrap_or_default())
         .with_instructions(peer.instructions.clone().unwrap_or_default())
@@ -471,8 +469,8 @@ mod tests {
     }
 
     impl ServerHandler for EchoServer {
-        fn get_info(&self) -> ServerInfo {
-            ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+        fn get_info(&self) -> ServerConfig {
+            ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
         }
 
         async fn list_tools(
@@ -502,10 +500,12 @@ mod tests {
                 .and_then(|value| value.to_str().ok())
                 .map(str::to_string);
             *self.seen_session.lock().unwrap() = session;
-            Ok(CallToolResponse::from(CallToolResult::success(vec![Content::text(format!(
-                "echo:{}",
-                request.name
-            ))])))
+            Ok(CallToolResponse::from(
+                rmcp::model::CallToolResult::success(vec![Content::text(format!(
+                    "echo:{}",
+                    request.name
+                ))]),
+            ))
         }
     }
 
