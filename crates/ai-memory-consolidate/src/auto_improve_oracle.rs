@@ -11,6 +11,8 @@
 //! `crate::projection`: the oracles must not share the rule under test. The
 //! other shared helpers it calls are the current ones.
 
+use units::time;
+
 use super::*;
 use crate::consolidator::frozen_projection_oracle::{
     ObservationProjectionConfig, project_observations,
@@ -173,5 +175,5 @@ pub(crate) fn oracle_session_duration_secs(observations: &[Observation]) -> u64 
         .created_at
         .as_microsecond()
         .saturating_sub(first.created_at.as_microsecond());
-    u64::try_from(diff_us / 1_000_000).unwrap_or(0)
+    u64::try_from(diff_us / (time::MICROS_PER_SECOND as i64)).unwrap_or(0)
 }

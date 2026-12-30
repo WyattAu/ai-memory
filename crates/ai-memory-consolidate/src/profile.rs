@@ -47,6 +47,7 @@ use ai_memory_wiki::{Wiki, WritePageRequest};
 use schemars::JsonSchema;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
+use units::time;
 
 use crate::auto_improve_schedule::AUTO_IMPROVE_AUTO_APPROVE_AGENT;
 use crate::code_fence::CodeFence;
@@ -1525,7 +1526,7 @@ fn normalized_quote(quote: &str) -> String {
 /// counts as the same message rather than a second, independent statement.
 /// A lead agent fans one brief out to its workers within minutes; a person
 /// repeating a habit in another project does so on another day.
-const FAN_OUT_WINDOW_US: i64 = 60 * 60 * 1_000_000;
+const FAN_OUT_WINDOW_US: i64 = (time::SECS_PER_HOUR * time::MICROS_PER_SECOND) as i64;
 
 /// How many projects carry independent evidence for a group. The same quote
 /// seen in several projects within [`FAN_OUT_WINDOW_US`] of an occurrence

@@ -46,6 +46,7 @@ use ai_memory_store::{
 };
 use ai_memory_wiki::{ConditionalWrite, Wiki, WritePageRequest};
 use tracing::{debug, info, warn};
+use units::time;
 
 use crate::router::stored_session_identity;
 use crate::synth::{SessionDigest, synthesize_session_page};
@@ -59,7 +60,7 @@ pub const IDLE_END_BATCH: usize = 25;
 /// Fixed tick interval. The scan is stateless and idempotent (the
 /// `ended_at IS NULL` CAS plus the conditional page write make a double
 /// end impossible), so a fixed interval needs no persisted cadence state.
-pub const IDLE_END_INTERVAL_SECS: u64 = 15 * 60;
+pub const IDLE_END_INTERVAL_SECS: u64 = 15 * time::SECS_PER_MINUTE;
 
 /// What one idle auto-end tick did.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]

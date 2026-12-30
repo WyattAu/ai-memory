@@ -17,6 +17,7 @@ use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
 use serde::Serialize;
+use units::bytes;
 
 /// agentmemory MCP tool names that ai-memory does not have. A rules file
 /// naming one of these is following agentmemory's guidance.
@@ -83,9 +84,9 @@ const MCP_PACKAGE: &str = "@agentmemory/";
 /// The server name agentmemory registers itself under.
 const SERVER_NAME: &str = "agentmemory";
 /// A rules file larger than this is not a rules file; skip it.
-const MAX_RULES_BYTES: u64 = 4 * 1024 * 1024;
+const MAX_RULES_BYTES: u64 = 4 * bytes::MIB;
 /// Harness configs can be large (`~/.claude.json` keeps per-project history).
-const MAX_CONFIG_BYTES: u64 = 64 * 1024 * 1024;
+const MAX_CONFIG_BYTES: u64 = 64 * bytes::MIB;
 /// Bound on the files read from one rules directory.
 const MAX_DIR_ENTRIES: usize = 256;
 

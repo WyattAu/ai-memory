@@ -9,6 +9,7 @@ use ai_memory_core::{
 };
 use jiff::Timestamp;
 use rusqlite::{Connection, OptionalExtension as _, Transaction, params};
+use units::limits;
 
 use crate::{StoreError, StoreResult};
 
@@ -17,7 +18,7 @@ const MAX_WORKSTREAM_NAME_CHARS: usize = 128;
 /// Store-boundary bound on a workstream event's free-text `content`
 /// (16 KiB, matching the observation body). A backstop against unbounded
 /// persistence, not a functional cap — the hook layer caps tighter.
-const WORKSTREAM_CONTENT_MAX_BYTES: usize = 16 * 1024;
+const WORKSTREAM_CONTENT_MAX_BYTES: usize = 16 * limits::KIB;
 
 /// How a prepare request chooses the workstream for a repository/worktree.
 #[derive(Debug, Clone)]
@@ -1749,7 +1750,8 @@ pub(crate) fn list_operational(
             row.get::<_, Option<i64>>(9)?,
             row.get::<_, Option<i64>>(10)?,
             row.get::<_, Option<i32>>(11)?,
-            row.get::<_, i64>(12).map(|v| u64::try_from(v).unwrap_or(0))?,
+            row.get::<_, i64>(12)
+                .map(|v| u64::try_from(v).unwrap_or(0))?,
             row.get::<_, Option<String>>(13)?,
         ))
     })?;
@@ -2128,7 +2130,7 @@ fn stored_event(row: EventRow, sanitizer: &Sanitizer) -> StoreResult<WorkstreamE
         metadata,
     ) = row;
     // Oversized or malformed legacy dumps carry no trusted correlation data.
-    let metadata = if metadata.len() <= 16 * 1024 {
+    let metadata = if metadata.len() <= 16 * limits::KIB {
         serde_json::from_str(&metadata).unwrap_or(serde_json::Value::Null)
     } else {
         serde_json::Value::Null

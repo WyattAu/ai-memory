@@ -32,6 +32,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use tracing::warn;
+use units::time;
 
 fn default_lint_severity() -> String {
     "warning".into()
@@ -83,7 +84,7 @@ pub enum LintError {
     Memory(#[from] ai_memory_core::MemoryError),
 }
 
-const US_PER_DAY: f64 = 86_400_000_000.0;
+const US_PER_DAY: f64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as f64;
 /// Cap on pages fed to the LLM contradiction pass (token budget).
 pub const LLM_CLUSTER_CAP: usize = 20;
 /// Stale threshold at the default `[decay] lambda`, in days.

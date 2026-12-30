@@ -33,6 +33,7 @@ use anyhow::{Context as _, Result, anyhow};
 use clap::ValueEnum as _;
 use tokio::process::Command;
 use tokio_util::sync::CancellationToken;
+use units::limits;
 
 use crate::cli::{RunArgs, RunHarnessChoice};
 use crate::commands::transcript_capture::TranscriptCapture;
@@ -55,7 +56,7 @@ const HELD_LEASE_MAX_WAIT: Duration = Duration::from_secs(100);
 /// considers the lease lapsed.
 const HELD_LEASE_EXPIRY_SLACK: Duration = Duration::from_secs(1);
 const IMPORT_BATCH_EVENTS: usize = 400;
-const IMPORT_BATCH_BYTES: usize = 1024 * 1024;
+const IMPORT_BATCH_BYTES: usize = limits::MIB;
 const ADOPTION_CANDIDATE_LIMIT: usize = 8;
 /// Bound on `claude agents --json`, which only reads the daemon's session list.
 const CLAUDE_AGENTS_TIMEOUT: Duration = Duration::from_secs(10);

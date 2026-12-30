@@ -14,6 +14,7 @@ use anyhow::{Context, Result, anyhow, bail};
 use secrecy::ExposeSecret as _;
 use serde::{Deserialize, Serialize};
 use tokio::time::sleep;
+use units::time;
 
 use crate::cli::{AuthArgs, AuthCommand, AuthProviderChoice};
 use crate::commands::path_util::display_path;
@@ -170,7 +171,7 @@ async fn login_openai_oauth(config: &Config, timeout_secs: u64) -> Result<()> {
     let token = OpenAiOAuthToken::from_token_response(
         tokens.access_token,
         refresh,
-        tokens.expires_in.unwrap_or(3600),
+        tokens.expires_in.unwrap_or(time::SECS_PER_HOUR),
         tokens.id_token.as_deref(),
         None,
     );
@@ -320,7 +321,7 @@ fn auth_http_client() -> Result<reqwest::Client> {
         // refresh tokens, or issued credentials. Do not let an IdP redirect
         // those request bodies to a different URL or a TLS downgrade.
         .redirect(reqwest::redirect::Policy::none())
-        .timeout(Duration::from_secs(60))
+        .timeout(Duration::from_secs(time::SECS_PER_MINUTE))
         .user_agent(format!("ai-memory/{}", env!("CARGO_PKG_VERSION")))
         .build()
         .context("building HTTP client")
@@ -500,9 +501,9 @@ fn format_duration_until(expires_at_ms: u64) -> String {
     if expires_at_ms <= now {
         return "expired".into();
     }
-    let secs = (expires_at_ms - now) / 1000;
-    let hours = secs / 3600;
-    let minutes = (secs % 3600) / 60;
+    let secs = (expires_at_ms - now) / time::MILLIS_PER_SECOND;
+    let hours = secs / time::SECS_PER_HOUR;
+    let minutes = (secs % time::SECS_PER_HOUR) / time::SECS_PER_MINUTE;
     if hours > 0 {
         format!("{hours}h {minutes}m")
     } else {

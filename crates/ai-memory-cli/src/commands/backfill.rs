@@ -38,6 +38,7 @@ use std::time::{Duration, SystemTime};
 use anyhow::{Context, Result, bail};
 use fs2::FileExt as _;
 use serde::{Deserialize, Serialize};
+use units::{limits, time};
 
 use ai_memory_core::{NewWorkstreamEvent, WorkstreamEventKind};
 use ai_memory_hooks::capture_policy::metadata_only_body;
@@ -64,7 +65,7 @@ const PER_HARNESS_SCAN_LIMIT: usize = 200;
 /// One `POST /hook/batch` request carries at most this many events — matches the
 /// server's `MAX_HOOK_BATCH_ITEMS` so a batch is never rejected for size.
 const HOOK_BATCH_ITEMS: usize = 256;
-const HOOK_BATCH_BYTES: usize = 8 * 1024 * 1024;
+const HOOK_BATCH_BYTES: usize = 8 * limits::MIB;
 
 /// The extension label backfilled non-user events (assistant/tool) are recorded
 /// under, mirroring the companion importer's replay-through-`/hook` mechanism.
@@ -146,7 +147,8 @@ pub(crate) fn sentinel_path(data_dir: &Path, cwd: &Path) -> PathBuf {
 /// How long an in-progress marker blocks a new automatic backfill for the same
 /// checkout. A worker that died without releasing it (killed, crashed host)
 /// stops blocking after this, so the marker can never wedge the trigger.
-const INFLIGHT_STALE_AFTER: std::time::Duration = std::time::Duration::from_secs(30 * 60);
+const INFLIGHT_STALE_AFTER: std::time::Duration =
+    std::time::Duration::from_secs(30 * time::SECS_PER_MINUTE);
 
 /// Cap on the emptiness probe. Without it a saturated server leaves every
 /// spawned backfill parked on an open connection, which piles more load on it.

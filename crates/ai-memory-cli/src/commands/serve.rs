@@ -47,6 +47,7 @@ use rmcp::transport::streamable_http_server::{
 use secrecy::ExposeSecret;
 use tokio_util::sync::CancellationToken;
 use tracing::info;
+use units::{limits, time};
 
 use crate::cli::{ServeArgs, TransportKind};
 use crate::config::{AuthSettings, AutoImproveSettings, Config, MaintenanceSettings};
@@ -58,19 +59,19 @@ use ai_memory_mcp::auth::{AuthState, require_bearer};
 /// Code et al. send the full envelope, which can run to a few KB.
 /// 10 MB is generous headroom; without a cap, axum streams unbounded
 /// bodies into memory (audit critical #2).
-const MAX_BODY_BYTES: usize = 10 * 1024 * 1024;
+const MAX_BODY_BYTES: usize = 10 * limits::MIB;
 
 /// `POST /admin/bootstrap` may carry a large JSON array of sources even
 /// after client-side prune; keep hooks/MCP at [`MAX_BODY_BYTES`].
-const BOOTSTRAP_MAX_BODY_BYTES: usize = 32 * 1024 * 1024;
+const BOOTSTRAP_MAX_BODY_BYTES: usize = 32 * limits::MIB;
 /// Startup and failure retry delay, capped by each job's configured interval.
-const MAINTENANCE_STARTUP_DELAY_CAP: Duration = Duration::from_secs(60);
+const MAINTENANCE_STARTUP_DELAY_CAP: Duration = Duration::from_secs(time::SECS_PER_MINUTE);
 /// How often the durable SessionEnd consolidation worker checks for work when
 /// no hook notification arrives (including jobs recovered after restart).
 const SESSION_CONSOLIDATION_POLL_INTERVAL: Duration = Duration::from_secs(15);
 /// A claimed job may be recovered after this long without completion. Provider
 /// requests are expected to finish well inside this lease.
-const SESSION_CONSOLIDATION_LEASE: Duration = Duration::from_secs(10 * 60);
+const SESSION_CONSOLIDATION_LEASE: Duration = Duration::from_secs(10 * time::SECS_PER_MINUTE);
 
 /// Lock file guarding a data dir against a second `ai-memory serve` (#563).
 const SERVE_LOCK_FILE: &str = ".serve.lock";
@@ -889,7 +890,7 @@ const PROFILE_PASS_STARTUP_DELAY: Duration = Duration::from_secs(120);
 /// session ends costs one pass.
 const PROFILE_PASS_DEBOUNCE: Duration = Duration::from_secs(30);
 /// Cadence of the profile pass when no session ends wake it.
-const PROFILE_PASS_INTERVAL: Duration = Duration::from_secs(60 * 60);
+const PROFILE_PASS_INTERVAL: Duration = Duration::from_secs(time::SECS_PER_HOUR);
 
 /// What the cross-project profile worker needs.
 struct ProfileWorker {
@@ -1620,7 +1621,7 @@ pub async fn run(config: &Config, args: ServeArgs) -> Result<()> {
                         .with_json_response(!args.http_stateful);
                     http_config.cancellation_token = cancel.child_token();
                     http_config
-                }
+                },
             );
             // Shared per-cwd project cache: the hook router owns it; the admin
             // router gets an awaited eviction hook so scope mutations can
@@ -2017,7 +2018,7 @@ pub async fn run(config: &Config, args: ServeArgs) -> Result<()> {
             info!(
                 %local_addr,
                 auth = auth_enabled,
-                body_limit_mb = MAX_BODY_BYTES / 1024 / 1024,
+                body_limit_mb = MAX_BODY_BYTES / limits::MIB,
                 "MCP HTTP server ready (POST /mcp, POST /hook, Ctrl-C to stop)",
             );
             // Unconditional: see `exposure_banner` for why this does not ride
@@ -2288,10 +2289,11 @@ async fn start_maintenance_scheduler(
         /// racing the sweep.
         const HOLLOW_PROJECT_MIN_AGE_DAYS: u32 = 7;
         const HOLLOW_SWEEP_INTERVAL: std::time::Duration =
-            std::time::Duration::from_secs(24 * 60 * 60);
+            std::time::Duration::from_secs(time::SECS_PER_DAY);
         /// Short startup delay so the sweep never competes with migration
         /// and first-request work on boot.
-        const HOLLOW_SWEEP_STARTUP_DELAY: std::time::Duration = std::time::Duration::from_secs(60);
+        const HOLLOW_SWEEP_STARTUP_DELAY: std::time::Duration =
+            std::time::Duration::from_secs(time::SECS_PER_MINUTE);
         let writer = writer.clone();
         tasks.push(tokio::spawn(async move {
             tokio::time::sleep(HOLLOW_SWEEP_STARTUP_DELAY).await;

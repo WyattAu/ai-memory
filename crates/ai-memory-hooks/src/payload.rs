@@ -4,6 +4,7 @@ use ai_memory_core::{
     AgentKind, OBSERVATION_BODY_MAX_BYTES, ObservationKind, Sanitizer, truncate_utf8_bytes,
 };
 use serde::{Deserialize, Serialize};
+use units::time;
 
 use crate::capture_policy::{
     ToolFamily, ToolObservationMetadata, tool_observation_metadata, tool_observation_outcome,
@@ -798,7 +799,8 @@ impl HookEnvelope {
 /// How far ahead of server time a client-supplied `occurred_at` may sit
 /// before it is treated as bogus (clock skew, or a hostile client) and
 /// dropped to `None` instead of being trusted.
-const MAX_OCCURRED_AT_FUTURE_SKEW_MICROS: i64 = 5 * 60 * 1_000_000;
+const MAX_OCCURRED_AT_FUTURE_SKEW_MICROS: i64 =
+    (5 * time::SECS_PER_MINUTE * time::MICROS_PER_SECOND) as i64;
 
 /// An ingest key is client-controlled input: accept only short, plain tokens
 /// (1–64 ASCII alphanumerics, `-` or `_` — a UUID simple/hyphenated form

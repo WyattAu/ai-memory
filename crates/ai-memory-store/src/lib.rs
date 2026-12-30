@@ -13,6 +13,7 @@ use std::os::unix::fs::{DirBuilderExt as _, OpenOptionsExt as _};
 use std::path::{Path, PathBuf};
 
 use rusqlite::{Connection, TransactionBehavior};
+use units::bytes;
 
 mod api_credentials;
 mod auto_improve;
@@ -146,7 +147,7 @@ const READER_POOL_SOFT_CAP: usize = 4;
 /// import) leaves a `-wal` as big as the database, and a crash then replays it
 /// in full on the next start. This does not cap a running transaction: the WAL
 /// still grows as far as that transaction needs.
-const WAL_JOURNAL_SIZE_LIMIT_BYTES: i64 = 64 * 1024 * 1024;
+const WAL_JOURNAL_SIZE_LIMIT_BYTES: i64 = 64 * bytes::MIB as i64;
 
 /// Open (and migrate) a [`Store`] rooted at the given data directory.
 pub struct Store {

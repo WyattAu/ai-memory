@@ -11,6 +11,14 @@ version in [`docs/changelog/`](docs/changelog/):
 
 ## [Unreleased]
 
+### Changed
+
+- Internal byte-size and duration literals (the `1024 * 1024` and `86_400`
+  families) now come from the estate's `units-kit` constants instead of
+  hand-rolled expressions at each site. No behavior change: every
+  replacement is value-identical, and coincidental numbers (counts,
+  truncation lengths, opaque timeouts) were left untouched.
+
 ## [3.2.4] - 2026-10-25
 
 ### Security

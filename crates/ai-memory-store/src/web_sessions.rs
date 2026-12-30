@@ -6,15 +6,16 @@ use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use jiff::Timestamp;
 use rusqlite::{Connection, OptionalExtension, params};
 use sha2::{Digest, Sha256};
+use units::time;
 use uuid::Uuid;
 
 use crate::error::{StoreError, StoreResult};
 use crate::users::{TOKEN_HASH_LEN, TOKEN_RAW_LEN, row_to_user};
 
 /// Absolute session lifetime (seven days).
-pub const SESSION_TTL_MICROS: i64 = 7 * 24 * 60 * 60 * 1_000_000;
+pub const SESSION_TTL_MICROS: i64 = 7 * (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
 /// Skip `last_used_at` writes more often than once per minute.
-pub const SESSION_TOUCH_MIN_MICROS: i64 = 60 * 1_000_000;
+pub const SESSION_TOUCH_MIN_MICROS: i64 = (time::SECS_PER_MINUTE * time::MICROS_PER_SECOND) as i64;
 
 /// SHA-256 of a session secret or CSRF value. No pepper — the secret is
 /// already 256 bits of CSPRNG with a reserved prefix.

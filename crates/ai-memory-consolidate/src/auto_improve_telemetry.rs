@@ -4,8 +4,9 @@ use ai_memory_core::{ProjectId, WorkspaceId};
 use ai_memory_store::{AutoImproveTelemetryAggregate, AutoImproveTelemetryCount, ReaderPool};
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
+use units::time;
 
-const US_PER_DAY: i64 = 86_400_000_000;
+const US_PER_DAY: i64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
 
 /// Default telemetry lookback window.
 pub const DEFAULT_AUTO_IMPROVE_TELEMETRY_SINCE_DAYS: u32 = 30;

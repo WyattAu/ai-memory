@@ -38,6 +38,7 @@ use std::time::{Duration, Instant};
 
 use ai_memory_workstream::{ManagedHarness, OpenCodeDialect, native_store_root};
 use anyhow::{Context as _, Result, bail};
+use units::limits;
 
 use super::user_service::{self, CommandRunner, ServiceChange, ServiceManager, ServiceUnit};
 use super::{
@@ -1142,7 +1143,7 @@ async fn validate_healthz(mut response: reqwest::Response) -> Result<(), String>
     // body and never echo it into the terminal.
     let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(|error| error.to_string())? {
-        if body.len().saturating_add(chunk.len()) > 1024 {
+        if body.len().saturating_add(chunk.len()) > limits::KIB {
             return Err("health response exceeds 1024 bytes".to_owned());
         }
         body.extend_from_slice(&chunk);

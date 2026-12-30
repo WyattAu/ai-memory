@@ -31,6 +31,7 @@ use std::time::{Duration, SystemTime};
 
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
+use units::time;
 
 use ai_memory_core::AgentKind;
 use ai_memory_hooks::CaptureDisposition;
@@ -452,7 +453,9 @@ fn recent_cutoff(now: SystemTime, since_days: u32) -> Option<SystemTime> {
     if since_days == 0 {
         return None;
     }
-    now.checked_sub(Duration::from_secs(u64::from(since_days) * 86_400))
+    now.checked_sub(Duration::from_secs(
+        u64::from(since_days) * time::SECS_PER_DAY,
+    ))
 }
 
 fn is_recent(updated_at: SystemTime, cutoff: Option<SystemTime>) -> bool {
@@ -1024,12 +1027,14 @@ fn spool_age(age_ms: Option<u64>) -> String {
     let Some(ms) = age_ms else {
         return "n/a".to_owned();
     };
-    let secs = ms / 1000;
+    let secs = ms / time::MILLIS_PER_SECOND;
     match secs {
-        0..60 => format!("{secs}s"),
-        60..3600 => format!("{}m", secs / 60),
-        3600..86_400 => format!("{}h", secs / 3600),
-        _ => format!("{}d", secs / 86_400),
+        0..time::SECS_PER_MINUTE => format!("{secs}s"),
+        time::SECS_PER_MINUTE..time::SECS_PER_HOUR => {
+            format!("{}m", secs / time::SECS_PER_MINUTE)
+        }
+        time::SECS_PER_HOUR..time::SECS_PER_DAY => format!("{}h", secs / time::SECS_PER_HOUR),
+        _ => format!("{}d", secs / time::SECS_PER_DAY),
     }
 }
 

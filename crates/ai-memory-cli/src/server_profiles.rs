@@ -23,13 +23,14 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context as _, Result, bail};
+use units::bytes;
 
 /// `<data_dir>/servers.toml`.
 const REGISTRY_FILE: &str = "servers.toml";
 /// `<data_dir>/auth-tokens/` — one owner-only file per profile.
 const TOKEN_DIR: &str = "auth-tokens";
 /// A registry is a handful of short tables; anything larger is not one.
-const MAX_REGISTRY_BYTES: u64 = 64 * 1024;
+const MAX_REGISTRY_BYTES: u64 = 64 * bytes::KIB;
 const MAX_NAME_CHARS: usize = 64;
 
 /// A validated profile name: `[a-z0-9][a-z0-9_-]{0,63}`, and not a Windows

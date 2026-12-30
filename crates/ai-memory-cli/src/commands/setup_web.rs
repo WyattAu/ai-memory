@@ -43,12 +43,13 @@ use parking_lot::Mutex;
 use subtle::ConstantTimeEq as _;
 use tokio::io::AsyncBufReadExt as _;
 use tokio::sync::Notify;
+use units::time;
 
 /// The page; `__NONCE__` is replaced per run.
 const PAGE: &str = include_str!("../../templates/setup_web.html");
 
 /// Stop when no request arrived for this long.
-const IDLE_TIMEOUT: Duration = Duration::from_secs(15 * 60);
+const IDLE_TIMEOUT: Duration = Duration::from_secs(15 * time::SECS_PER_MINUTE);
 /// Keep at most this many output lines from the child.
 const MAX_LINES: usize = 5_000;
 /// The header carrying the CSRF token on a POST.

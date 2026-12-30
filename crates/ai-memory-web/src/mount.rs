@@ -23,6 +23,7 @@ use tower::service_fn;
 use tower_http::cors::CorsLayer;
 use tower_http::services::ServeDir;
 use tracing::info;
+use units::limits;
 
 /// 10 MB cap on response bodies buffered for `<base href>` injection.
 /// Matches the inbound body cap the HTTP server applies; a custom-SPA
@@ -30,7 +31,7 @@ use tracing::info;
 /// refusing here keeps a runaway template (or a hostile asset
 /// masquerading as text/html) from streaming unbounded into memory
 /// before injection.
-const MAX_INJECT_BODY_BYTES: usize = 10 * 1024 * 1024;
+const MAX_INJECT_BODY_BYTES: usize = 10 * limits::MIB;
 
 /// Normalise an operator-supplied path prefix into either `""` (root) or
 /// `/<core>` — exactly one leading slash, no trailing slash, internal

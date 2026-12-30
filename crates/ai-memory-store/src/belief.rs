@@ -32,6 +32,8 @@
 //! never gates whether a correction is written or returned, and the ranker
 //! declines to apply the boost to superseded (stale) versions at all.
 
+use units::time;
+
 /// Distinct supporting sessions at which the support curve reaches ~63% of its
 /// ceiling. Deliberately small: a belief backed by a handful of independent
 /// sessions is already strongly supported, and the saturating shape means
@@ -56,7 +58,7 @@ const RESIDUAL_BREADTH_CAP: f64 = 1.0;
 /// the way to [`RECENCY_FLOOR`]. 30 days — long enough that steady work keeps a
 /// belief "fresh", short enough that a belief abandoned for a month visibly
 /// loses standing.
-const RECENCY_TAU_SECS: f64 = 60.0 * 60.0 * 24.0 * 30.0;
+const RECENCY_TAU_SECS: f64 = 30.0 * time::SECS_PER_DAY as f64;
 
 /// Floor of the recency multiplier: even the oldest evidence keeps this share
 /// of its support. Recency *shades* standing; it never erases a real belief

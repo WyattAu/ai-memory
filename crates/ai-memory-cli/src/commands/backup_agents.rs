@@ -16,12 +16,13 @@ use flate2::write::GzEncoder;
 use sha2::{Digest, Sha256};
 use tar::{Builder, Header};
 use tracing::info;
+use units::bytes;
 
 use crate::cli::{AgentBackupScope, BackupAgentsArgs, McpClient};
 use crate::commands::path_util::{claude_config_dir, home_dir};
 use crate::config::Config;
 
-const MAX_BACKUP_ASSET_BYTES: u64 = 128 * 1024 * 1024;
+const MAX_BACKUP_ASSET_BYTES: u64 = 128 * bytes::MIB;
 
 /// An asset candidate discovered on the host filesystem.
 #[derive(Debug, Clone)]
@@ -993,8 +994,8 @@ fn human_bytes(n: u64) -> String {
     const UNITS: &[&str] = &["B", "KiB", "MiB", "GiB"];
     let mut value = n as f64;
     let mut unit = 0;
-    while value >= 1024.0 && unit + 1 < UNITS.len() {
-        value /= 1024.0;
+    while value >= bytes::KIB as f64 && unit + 1 < UNITS.len() {
+        value /= bytes::KIB as f64;
         unit += 1;
     }
     if unit == 0 {

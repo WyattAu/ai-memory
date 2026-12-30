@@ -53,6 +53,7 @@ use ai_memory_wiki::{AdmissionContext, AdmissionOp, Wiki, WritePageRequest};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
+use units::time;
 
 use crate::cold_cluster::{adaptive_eps, cosine_distance, dbscan};
 use crate::sweep::{
@@ -223,7 +224,7 @@ impl DreamConfig {
         };
         i64::try_from(secs)
             .unwrap_or(i64::MAX)
-            .saturating_mul(1_000_000)
+            .saturating_mul(time::MICROS_PER_SECOND as i64)
     }
 }
 

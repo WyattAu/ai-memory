@@ -6,11 +6,13 @@ use std::io::{self, Write as _};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
+use units::bytes;
+
 /// Rotate `hook-drain.log` once it grows past this. The log only receives
 /// drainer warnings, but a chronically unreachable server emits one on every
 /// session boundary forever — without a cap the append-only file grows
 /// unbounded. One rotation generation (`.old`) keeps the recent history.
-const MAX_DRAIN_LOG_BYTES: u64 = 1024 * 1024;
+const MAX_DRAIN_LOG_BYTES: u64 = bytes::MIB;
 
 /// Rename an oversized log to `<name>.old` (replacing any previous `.old`)
 /// so the next append starts a fresh file. Best-effort: a failed rotation

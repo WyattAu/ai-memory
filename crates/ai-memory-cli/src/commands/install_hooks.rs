@@ -19,6 +19,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
+use units::bytes;
 
 use crate::cli::{
     AgentChoice, CaptureModeArg, HookInstallScope, InstallHooksArgs, McpClient, ProjectStrategyArg,
@@ -184,7 +185,7 @@ pub(crate) fn settings_file_carries_ai_memory_hooks(path: &Path) -> bool {
 
 /// Read bound for [`hooks_file_delivers_ai_memory_event`]: it runs on the hook
 /// hot path, so a runaway settings file costs at most this much.
-const MAX_PLUGIN_DEDUP_SETTINGS_BYTES: u64 = 4 * 1024 * 1024;
+const MAX_PLUGIN_DEDUP_SETTINGS_BYTES: u64 = 4 * bytes::MIB;
 
 /// Where the event map sits in a hooks file a plugin event is checked against.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -340,7 +341,7 @@ pub(crate) fn cursor_native_hooks_installed() -> bool {
     cursor_hooks_path().is_ok_and(|path| cursor_native_hooks_installed_in(&path))
 }
 
-const MAX_CURSOR_HOOKS_BYTES: u64 = 1024 * 1024;
+const MAX_CURSOR_HOOKS_BYTES: u64 = bytes::MIB;
 
 pub(crate) fn cursor_native_hooks_installed_in(path: &Path) -> bool {
     use std::io::Read as _;

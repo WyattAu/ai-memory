@@ -10,6 +10,7 @@ use ai_memory_core::fix_lines;
 use ai_memory_llm::{ProviderHealthSnapshot, ProviderHealthStatus, ProviderRoleHealthSnapshot};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
+use units::time;
 
 use super::hook_spool::{SpoolHealth, spool_dir, spool_health};
 use crate::cli::StatusArgs;
@@ -361,15 +362,27 @@ pub(super) fn spool_age_line(age_ms: Option<u64>) -> String {
     let Some(ms) = age_ms else {
         return "-".to_string();
     };
-    let secs = ms / 1000;
-    if secs < 60 {
+    let secs = ms / time::MILLIS_PER_SECOND;
+    if secs < time::SECS_PER_MINUTE {
         format!("{secs}s")
-    } else if secs < 3600 {
-        format!("{}m {}s", secs / 60, secs % 60)
-    } else if secs < 86_400 {
-        format!("{}h {}m", secs / 3600, (secs % 3600) / 60)
+    } else if secs < time::SECS_PER_HOUR {
+        format!(
+            "{}m {}s",
+            secs / time::SECS_PER_MINUTE,
+            secs % time::SECS_PER_MINUTE
+        )
+    } else if secs < time::SECS_PER_DAY {
+        format!(
+            "{}h {}m",
+            secs / time::SECS_PER_HOUR,
+            (secs % time::SECS_PER_HOUR) / time::SECS_PER_MINUTE
+        )
     } else {
-        format!("{}d {}h", secs / 86_400, (secs % 86_400) / 3600)
+        format!(
+            "{}d {}h",
+            secs / time::SECS_PER_DAY,
+            (secs % time::SECS_PER_DAY) / time::SECS_PER_HOUR
+        )
     }
 }
 

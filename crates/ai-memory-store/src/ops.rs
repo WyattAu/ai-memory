@@ -173,6 +173,7 @@ pub struct PurgeSummary {
 use jiff::Timestamp;
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use sha2::{Digest, Sha256};
+use units::{limits, time};
 
 use crate::error::{StoreError, StoreResult};
 use crate::fts_query::cjk_index_terms;
@@ -1045,8 +1046,8 @@ fn insert_project_with_identity(
 /// # Errors
 /// Propagates SQLite failures.
 pub fn sweep_hollow_projects(conn: &mut Connection, min_age_days: u32) -> StoreResult<Vec<String>> {
-    let cutoff =
-        Timestamp::now().as_microsecond() - i64::from(min_age_days) * 24 * 60 * 60 * 1_000_000;
+    let cutoff = Timestamp::now().as_microsecond()
+        - i64::from(min_age_days) * (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
     let tx = conn.transaction()?;
     let names: Vec<String> = {
         let mut stmt = tx.prepare(
@@ -2784,7 +2785,8 @@ pub enum SessionTimesSkipReason {
 
 /// Microsecond slack allowed past "now" before a candidate time is refused as
 /// being in the future — clock-skew margin, not a real correction target.
-const REPAIR_TIMES_FUTURE_SLACK_US: i64 = 5 * 60 * 1_000_000;
+const REPAIR_TIMES_FUTURE_SLACK_US: i64 =
+    5 * (time::SECS_PER_MINUTE * time::MICROS_PER_SECOND) as i64;
 
 /// One session actually rewritten by [`repair_session_times`].
 #[derive(Debug, Clone, Copy)]
@@ -3045,7 +3047,7 @@ pub fn insert_observation(
 /// Ingest-keys older than this are swept opportunistically on every keyed
 /// insert. Ordinary keys only need to outlive the client spool (7 days + retry
 /// backoff); recovery keys remain tied to their stored session until it is purged.
-const INGEST_KEY_TTL_MICROS: i64 = 30 * 24 * 60 * 60 * 1_000_000;
+const INGEST_KEY_TTL_MICROS: i64 = 30 * (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
 
 fn recovery_ingest_key(key: &str) -> bool {
     key.strip_prefix("recovery_").is_some_and(|digest| {
@@ -4094,8 +4096,8 @@ pub(crate) fn bump_client_activity(
             stmt.execute(params![
                 client,
                 day,
-                i64::try_from(*reads).unwrap_or(0),
-                i64::try_from(*writes).unwrap_or(0),
+                i64::from(*reads),
+                i64::from(*writes),
                 crate::CLIENT_ACTIVITY_OVERFLOW_CLIENT,
                 crate::CLIENT_ACTIVITY_MAX_CLIENTS_PER_DAY as i64,
             ])?;
@@ -4872,7 +4874,7 @@ pub fn end_session_with_handoff(
 /// Store-boundary bound for a single handoff prose field. Generous
 /// (16 KiB, matching the observation body) — a backstop against
 /// unbounded content, not a functional cap; callers cap tighter.
-const HANDOFF_FIELD_MAX_BYTES: usize = 16 * 1024;
+const HANDOFF_FIELD_MAX_BYTES: usize = 16 * limits::KIB;
 /// Store-boundary bound on the number of items in a handoff list field.
 const HANDOFF_LIST_MAX_ITEMS: usize = 256;
 
@@ -6959,12 +6961,13 @@ pub(crate) fn purge_session_with_owner(
     }
 
     Ok(PurgeSessionSummary {
-        observations_deleted: u64::try_from(observations_deleted).unwrap_or(0),
-        handoffs_deleted: u64::try_from(handoffs_deleted).unwrap_or(0),
+        observations_deleted,
+        handoffs_deleted,
         pages_deleted,
         auto_improve_runs_deleted,
         removed_paths,
-        collateral_observations_deleted: u64::try_from(collateral_observations_deleted).unwrap_or(0),
+        collateral_observations_deleted: u64::try_from(collateral_observations_deleted)
+            .unwrap_or(0),
         collateral_handoffs_denulled: u64::try_from(collateral_handoffs_denulled).unwrap_or(0),
         compacted: compaction == Compaction::Reclaim,
     })
@@ -11775,7 +11778,8 @@ pub(crate) mod tests {
                     counter.fetch_add(1, Ordering::Relaxed);
                     false
                 }),
-            );
+            )
+            .expect("register progress handler");
             let summary = backfill_cjk_indexes_in_batches(&mut conn, 1).unwrap();
             assert_eq!(
                 (summary.pages, summary.observations),

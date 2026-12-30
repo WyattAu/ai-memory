@@ -94,6 +94,7 @@ use flate2::write::GzEncoder;
 use serde::{Deserialize, Serialize};
 use tokio_util::io::ReaderStream;
 use tracing::{info, warn};
+use units::time;
 
 const CONTRIBUTORS_WEBHOOK_NAME: &str = "contributors";
 
@@ -1561,7 +1562,7 @@ struct SessionsByAgentQuery {
 }
 
 /// Microseconds in a day, for the `since_days` window.
-const US_PER_DAY: i64 = 86_400_000_000;
+const US_PER_DAY: i64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
 
 async fn handle_sessions_by_agent(
     State(state): State<Arc<AdminState>>,
@@ -3267,7 +3268,8 @@ async fn handle_expire_handoffs(
     let author_id = author_ext.map(|axum::Extension(u)| u);
 
     let older_than_us = req.older_than_days.map(|days| {
-        jiff::Timestamp::now().as_microsecond() - i64::from(days) * 24 * 60 * 60 * 1_000_000
+        jiff::Timestamp::now().as_microsecond()
+            - i64::from(days) * 24 * time::SECS_PER_HOUR as i64 * time::MICROS_PER_SECOND as i64
     });
 
     match state

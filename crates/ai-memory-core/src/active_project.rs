@@ -69,12 +69,13 @@ use std::sync::{Arc, RwLock};
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
+use units::time;
 
 use crate::ids::{ProjectId, WorkspaceId};
 
 /// Default TTL for per-key entries in the `PerActor` and `PerSession`
 /// isolation modes.
-pub const DEFAULT_PER_KEY_TTL: Duration = Duration::from_secs(60 * 60);
+pub const DEFAULT_PER_KEY_TTL: Duration = Duration::from_secs(time::SECS_PER_HOUR);
 /// Default upper bound on per-key entries, to keep memory finite on shared
 /// installs where many short-lived sessions may come and go.
 pub const DEFAULT_MAX_ENTRIES: usize = 4096;

@@ -23,6 +23,7 @@ use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use serde::{Deserialize, Serialize};
 use subtle::ConstantTimeEq;
+use units::{limits, time};
 
 use crate::auth::AuthState;
 
@@ -36,7 +37,7 @@ pub const LEGACY_AUTH_COOKIE: &str = "ai_memory_auth";
 /// CSRF header required on cookie-authenticated mutations.
 pub const CSRF_HEADER: &str = "x-csrf-token";
 
-const LOGIN_WINDOW: Duration = Duration::from_secs(60);
+const LOGIN_WINDOW: Duration = Duration::from_secs(time::SECS_PER_MINUTE);
 const LOGIN_IP_LIMIT: usize = 10;
 const LOGIN_LIMITER_MAX_KEYS: usize = 4_096;
 
@@ -446,7 +447,7 @@ fn expire_legacy(secure: bool) -> String {
 fn seconds_until_expiry(expires_at: i64) -> i64 {
     expires_at
         .saturating_sub(jiff::Timestamp::now().as_microsecond())
-        .div_euclid(1_000_000)
+        .div_euclid(time::MICROS_PER_SECOND as i64)
         .max(0)
 }
 
@@ -633,7 +634,7 @@ async fn handle_login(
     if runtime.limiter.ip_blocked(ip) {
         return json_err(StatusCode::TOO_MANY_REQUESTS, "too many login attempts");
     }
-    let body = match axum::body::to_bytes(req.into_body(), 64 * 1024).await {
+    let body = match axum::body::to_bytes(req.into_body(), 64 * limits::KIB).await {
         Ok(b) => b,
         Err(_) => return json_err(StatusCode::BAD_REQUEST, "invalid body"),
     };
@@ -730,7 +731,7 @@ async fn handle_recovery(
     if runtime.limiter.ip_blocked(ip) {
         return json_err(StatusCode::TOO_MANY_REQUESTS, "too many login attempts");
     }
-    let body = match axum::body::to_bytes(req.into_body(), 64 * 1024).await {
+    let body = match axum::body::to_bytes(req.into_body(), 64 * limits::KIB).await {
         Ok(b) => b,
         Err(_) => return json_err(StatusCode::BAD_REQUEST, "invalid body"),
     };

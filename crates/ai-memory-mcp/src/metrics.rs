@@ -10,6 +10,7 @@ use std::fmt::Write as _;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use ai_memory_core::{IngestMetrics, LatencyHistogram};
+use units::time;
 
 /// Prometheus text exposition content type served by `/admin/metrics`.
 pub const PROMETHEUS_CONTENT_TYPE: &str = "text/plain; version=0.0.4; charset=utf-8";
@@ -101,7 +102,7 @@ pub fn render_prometheus(ingest: &IngestMetrics, mcp: &McpMetrics) -> String {
         let _ = writeln!(
             out,
             "ai_memory_hook_last_persisted_timestamp_seconds {}",
-            ms / 1000
+            ms / time::MILLIS_PER_SECOND
         );
     }
     let (reads, writes) = mcp.tool_calls();

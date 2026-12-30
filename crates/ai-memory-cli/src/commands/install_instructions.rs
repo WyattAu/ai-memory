@@ -17,6 +17,7 @@ use std::io::Read as _;
 use std::path::{Component, Path, PathBuf};
 
 use anyhow::{Context, Result};
+use units::limits;
 
 use crate::cli::{
     InstallInstructionsArgs, InstallSkillsAgent, InstallSkillsArgs, InstallSkillsScope,
@@ -239,9 +240,9 @@ const MAX_IMPORT_HOPS: usize = 4;
 /// One imported instruction file can be user-controlled. Detection only needs
 /// enough text to find ordinary `@path` directives, so do not allocate an
 /// arbitrarily large file merely to decide whether Claude reads AGENTS.md.
-const MAX_IMPORT_FILE_BYTES: usize = 256 * 1024;
+const MAX_IMPORT_FILE_BYTES: usize = 256 * limits::KIB;
 /// Bound a broad import graph as well as each individual file.
-const MAX_IMPORT_TOTAL_BYTES: usize = 1024 * 1024;
+const MAX_IMPORT_TOTAL_BYTES: usize = limits::MIB;
 
 fn file_imports_written_agents(path: &Path, agents: &[PathBuf], home: Option<&Path>) -> bool {
     let mut remaining = MAX_IMPORT_TOTAL_BYTES;
@@ -286,7 +287,7 @@ fn read_bounded_import(path: &Path, remaining: &mut usize) -> Option<String> {
         return None;
     }
     let file = std::fs::File::open(path).ok()?;
-    let mut bytes = Vec::with_capacity(allowance.min(8 * 1024));
+    let mut bytes = Vec::with_capacity(allowance.min(8 * limits::KIB));
     file.take((allowance + 1) as u64)
         .read_to_end(&mut bytes)
         .ok()?;

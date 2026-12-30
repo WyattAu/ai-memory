@@ -25,6 +25,7 @@ use ai_memory_hooks::{
     glob_segment_matches, glob_walk, repository_admits_capture,
 };
 use ai_memory_llm::OidcToken;
+use units::{bytes, time};
 
 use crate::cli::HookArgs;
 use crate::config::{Config, RuntimeEnv};
@@ -49,7 +50,7 @@ use super::path_util::{home_dir, strip_windows_verbatim_prefix};
 const DEFAULT_DRAIN_TIMEOUT: Duration = Duration::from_secs(3);
 const DEFAULT_HANDOFF_TIMEOUT: Duration = Duration::from_secs(3);
 const DEFAULT_START_BUDGET: Duration = Duration::from_secs(3);
-const DEFAULT_BACKGROUND_DRAIN_BUDGET: Duration = Duration::from_secs(5 * 60);
+const DEFAULT_BACKGROUND_DRAIN_BUDGET: Duration = Duration::from_secs(5 * time::SECS_PER_MINUTE);
 const MAX_OVERRIDE_MINUTES: u64 = 60;
 
 const DRAIN_TIMEOUT_ENV: &str = "AI_MEMORY_HOOK_DRAIN_TIMEOUT_MINUTES";
@@ -510,7 +511,7 @@ fn parse_minutes(raw: Option<String>, default: Duration) -> Duration {
         .filter(|&n| n > 0)
         .map(|n| n.min(MAX_OVERRIDE_MINUTES));
     match minutes {
-        Some(n) => Duration::from_secs(n * 60),
+        Some(n) => Duration::from_secs(n * time::SECS_PER_MINUTE),
         None => default,
     }
 }
@@ -609,7 +610,7 @@ fn claim_conversation_start(marker: &Path) -> bool {
 const MAX_ANTIGRAVITY_TRANSCRIPT_CURSORS: usize = 256;
 /// Cursor files are tiny JSON objects. Refuse a corrupted or replaced file
 /// before it can make a lifecycle hook allocate without a useful bound.
-const MAX_ANTIGRAVITY_TRANSCRIPT_CURSOR_BYTES: u64 = 16 * 1024;
+const MAX_ANTIGRAVITY_TRANSCRIPT_CURSOR_BYTES: u64 = 16 * bytes::KIB;
 /// Filesystem work for transcript recovery must not hold up the harness. A
 /// timeout leaves the cursor untouched, so the next hook retries the read.
 const ANTIGRAVITY_TRANSCRIPT_READ_BUDGET: Duration = Duration::from_millis(100);
@@ -910,7 +911,7 @@ fn handoff_shown_path(
 /// A Grok "reload context" request waits for the session's next tool result.
 /// Grok reuses a session id after `SessionEnd`, so an unanswered request
 /// must not outlive the moment it was made.
-const RECAP_MARKER_TTL: Duration = Duration::from_secs(30 * 60);
+const RECAP_MARKER_TTL: Duration = Duration::from_secs(30 * time::SECS_PER_MINUTE);
 /// Codex previews model-visible hook output past about 2,500 tokens, so it
 /// asks for a recap that stays under that even at three chars per token.
 const CODEX_RECAP_BUDGET: usize = 6_000;

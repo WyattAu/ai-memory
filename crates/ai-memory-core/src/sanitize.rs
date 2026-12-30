@@ -63,13 +63,14 @@ use std::sync::Arc;
 
 use regex::Regex;
 use tracing::debug;
+use units::limits;
 
 use crate::NewObservation;
 
 /// Universal durable-body ceiling for lifecycle observations. Event adapters
 /// may impose smaller limits, but no sanitized observation can cross the store
 /// boundary above 16 KiB.
-pub const OBSERVATION_BODY_MAX_BYTES: usize = 16 * 1024;
+pub const OBSERVATION_BODY_MAX_BYTES: usize = 16 * limits::KIB;
 
 /// ANSI/VT escape sequences: CSI (`ESC [ ... final`), OSC (`ESC ] ... BEL` or
 /// `ESC \\`), and the two-character forms. Removed whole, so a colour code

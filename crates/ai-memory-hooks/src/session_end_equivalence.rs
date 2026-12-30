@@ -23,6 +23,7 @@ mod full_load {
         truncate_for_title,
     };
     use jiff::tz::TimeZone;
+    use units::time;
 
     use crate::capture_policy::ToolFamily;
     use crate::payload::is_safe_tool_title;
@@ -337,14 +338,17 @@ fn format_duration(seconds: i64) -> Option<String> {
     if seconds <= 0 {
         return None;
     }
-    if seconds < 60 {
+    if seconds < time::SECS_PER_MINUTE as i64 {
         return Some(format!("{seconds}s"));
     }
-    let minutes = seconds / 60;
-    if minutes < 60 {
+    let minutes = seconds / time::SECS_PER_MINUTE as i64;
+    if minutes < time::SECS_PER_MINUTE as i64 {
         return Some(format!("{minutes}m"));
     }
-    let (hours, rest) = (minutes / 60, minutes % 60);
+    let (hours, rest) = (
+        minutes / time::SECS_PER_MINUTE as i64,
+        minutes % time::SECS_PER_MINUTE as i64,
+    );
     Some(if rest == 0 {
         format!("{hours}h")
     } else {
@@ -738,6 +742,7 @@ use ai_memory_core::{
 use ai_memory_store::Store;
 use rusqlite::{Connection, params};
 use tempfile::TempDir;
+use units::time;
 
 use super::{HandoffFacts, SessionDigest, is_ephemeral_session};
 
@@ -853,7 +858,7 @@ impl Fixture {
                         r.source_event,
                         r.title,
                         r.body,
-                        BASE_US + r.at * 1_000_000,
+                        BASE_US + r.at * time::MICROS_PER_SECOND as i64,
                     ])
                     .unwrap();
             }

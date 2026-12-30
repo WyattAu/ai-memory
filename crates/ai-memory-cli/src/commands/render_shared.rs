@@ -24,6 +24,7 @@ use std::path::{Path, PathBuf};
 use ai_memory_hooks::capture_policy;
 use base64::Engine as _;
 use serde_json::{Value, json};
+use units::limits;
 
 use crate::commands::path_util::strip_windows_verbatim_prefix;
 
@@ -1042,7 +1043,7 @@ pub(crate) const ZCODE_HOOK_TIMEOUT_MS: u64 = 10_000;
 /// truncates hook stdout beyond this before injecting it; 64 KiB
 /// comfortably covers a handoff plus a `[briefing]`-budgeted brief
 /// (same reasoning as Kiro v2's `max_output_size`).
-pub(crate) const ZCODE_HOOK_MAX_OUTPUT_BYTES: usize = 64 * 1024;
+pub(crate) const ZCODE_HOOK_MAX_OUTPUT_BYTES: usize = 64 * limits::KIB;
 
 /// Hermes Agent tool events ai-memory hooks. Each pair is
 /// `(event-name-in-~/.hermes/config.yaml, native `hook --event` value)`.
@@ -1877,7 +1878,7 @@ pub(crate) fn build_kiro_cli_v2_hooks_value(
 /// Session-start context injection ceiling for Kiro v2 (`max_output_size`).
 /// Kiro truncates hook stdout beyond this; 64 KiB comfortably covers a
 /// handoff plus a `[briefing]`-budgeted brief.
-pub(crate) const KIRO_CLI_V2_SESSION_START_MAX_OUTPUT: usize = 64 * 1024;
+pub(crate) const KIRO_CLI_V2_SESSION_START_MAX_OUTPUT: usize = 64 * limits::KIB;
 
 fn build_kiro_cli_v2_hooks_value_for_platform(
     emit_root: &Path,

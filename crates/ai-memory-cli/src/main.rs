@@ -8,7 +8,6 @@
 use std::time::Duration;
 
 use anyhow::Result;
-
 fn main() -> Result<()> {
     #[cfg(windows)]
     {
@@ -19,7 +18,7 @@ fn main() -> Result<()> {
         // thread that owns the top-level future enough room to dispatch it.
         std::thread::Builder::new()
             .name("ai-memory-main".to_owned())
-            .stack_size(8 * 1024 * 1024)
+            .stack_size(8 * units::limits::MIB)
             .spawn(run)?
             .join()
             .unwrap_or_else(|panic| std::panic::resume_unwind(panic))

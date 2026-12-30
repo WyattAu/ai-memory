@@ -17,6 +17,7 @@ ai-memory-core.workspace = true
 ai-memory-store.workspace = true
 ai-memory-wiki.workspace = true
 ai-memory-consolidate.workspace = true
+units-kit.workspace = true
 anyhow.workspace = true
 serde.workspace = true
 serde_json.workspace = true

@@ -15,13 +15,14 @@ use axum::{Json, Router};
 use base64::Engine as _;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
+use units::time;
 
 use crate::state::WebState;
 
 /// Cache TTL for page-list, workspace, search, and summary endpoints.
 const LIST_CACHE_MAX_AGE: u32 = 30;
 /// Cache TTL for project page-list endpoint.
-const PAGES_LIST_CACHE_MAX_AGE: u32 = 60;
+const PAGES_LIST_CACHE_MAX_AGE: u32 = time::SECS_PER_MINUTE as u32;
 /// Cache TTL (and ETag max-age) for single-page reads.
 const PAGE_CACHE_MAX_AGE: u32 = 300;
 

@@ -1,6 +1,7 @@
 //! `askama` template definitions and per-route view-models.
 
 use askama::Template;
+use units::time;
 
 /// Server version shown in the footer of every page. Workspace crates share
 /// one version, so this crate's version is the running server's.
@@ -108,11 +109,11 @@ pub(crate) fn humanize(iso: &str) -> String {
     let now = jiff::Timestamp::now();
     // Compute elapsed seconds using microsecond arithmetic to avoid Span API.
     let diff_us = now.as_microsecond() - then.as_microsecond();
-    let secs = diff_us.abs() / 1_000_000;
-    if secs < 60 {
+    let secs = diff_us.abs() / time::MICROS_PER_SECOND as i64;
+    if secs < time::SECS_PER_MINUTE as i64 {
         return "just now".to_owned();
     }
-    let mins = secs / 60;
+    let mins = secs / time::SECS_PER_MINUTE as i64;
     if mins < 60 {
         return format!("{mins} minute{} ago", if mins == 1 { "" } else { "s" });
     }

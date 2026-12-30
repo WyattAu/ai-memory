@@ -21,6 +21,7 @@ use ai_memory_llm::{Embedder, QueryVector, RerankCandidate, RerankStage};
 use ai_memory_store::{
     HybridSearch, PageFilter, PageHit, SearchExplain, StoreResult, StreamTimings, VectorQuery,
 };
+use units::time;
 
 use crate::state::WebState;
 
@@ -112,7 +113,8 @@ pub(crate) async fn search_scopes(
                 )
                 .await;
             if let (Some(timings), Some(started)) = (timings.as_mut(), started) {
-                timings.rerank_ms = Some(started.elapsed().as_secs_f64() * 1000.0);
+                timings.rerank_ms =
+                    Some(started.elapsed().as_secs_f64() * time::MILLIS_PER_SECOND as f64);
             }
             hits
         }

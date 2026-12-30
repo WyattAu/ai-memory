@@ -14,6 +14,7 @@ use flate2::read::GzDecoder;
 use sha2::{Digest as _, Sha256};
 use tar::Archive;
 use tracing::info;
+use units::{bytes, limits};
 
 use crate::cli::{AgentBackupScope, McpClient, RestoreAgentsArgs};
 use crate::commands::backup_agents::matches_agent_filter;
@@ -21,9 +22,9 @@ use crate::commands::path_util::{claude_config_dir, home_dir};
 use crate::config::Config;
 
 const MAX_ARCHIVE_ENTRIES: usize = 20_000;
-const MAX_MANIFEST_BYTES: u64 = 4 * 1024 * 1024;
-const MAX_ASSET_BYTES: u64 = 128 * 1024 * 1024;
-const MAX_ARCHIVE_BYTES: u64 = 512 * 1024 * 1024;
+const MAX_MANIFEST_BYTES: u64 = 4 * bytes::MIB;
+const MAX_ASSET_BYTES: u64 = 128 * bytes::MIB;
+const MAX_ARCHIVE_BYTES: u64 = 512 * bytes::MIB;
 
 #[derive(Debug)]
 struct StagedAsset {
@@ -258,7 +259,7 @@ fn stage_archive(src: &Path, staging: &Path) -> Result<(Vec<u8>, HashMap<String,
             .with_context(|| format!("staging archive entry {:?}", path))?;
         let mut hasher = Sha256::new();
         let mut copied = 0_u64;
-        let mut buffer = [0_u8; 64 * 1024];
+        let mut buffer = [0_u8; 64 * limits::KIB];
         loop {
             let read = entry.read(&mut buffer)?;
             if read == 0 {
@@ -377,7 +378,7 @@ fn files_have_same_digest(path: &Path, staged: &StagedAsset) -> Result<bool> {
 fn hash_file(path: &Path) -> Result<String> {
     let mut input = File::open(path).with_context(|| format!("reading {}", path.display()))?;
     let mut hasher = Sha256::new();
-    let mut buffer = [0_u8; 64 * 1024];
+    let mut buffer = [0_u8; 64 * limits::KIB];
     loop {
         let read = input.read(&mut buffer)?;
         if read == 0 {

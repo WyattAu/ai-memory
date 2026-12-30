@@ -9,12 +9,13 @@ use std::time::{Duration, Instant};
 
 use ai_memory_workstream::OpenCodeDialect;
 use anyhow::{Context as _, Result, anyhow, bail};
+use units::bytes;
 
 use crate::cli::{AgentChoice, McpClient};
 use crate::commands::run::EffectiveChildEnv;
 
 const PROBE_TIMEOUT: Duration = Duration::from_secs(2);
-const MAX_VERSION_OUTPUT: u64 = 64 * 1024;
+const MAX_VERSION_OUTPUT: u64 = 64 * bytes::KIB;
 
 #[derive(Debug)]
 pub(crate) struct ResolvedOpenCode {

@@ -38,6 +38,7 @@ use axum::{Json, Router};
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use tracing::{debug, info, warn};
+use units::{limits, time};
 
 use crate::brief_tiers;
 use crate::capture_policy::{
@@ -71,7 +72,7 @@ pub const DEFAULT_INGEST_GATE_MAX_ENTRIES: usize = 4096;
 pub const MAX_HOOK_BATCH_ITEMS: usize = 256;
 
 /// Keep repair buffering at the server's global machine-route request limit.
-const MAX_HOOK_BODY_BYTES: usize = 10 * 1024 * 1024;
+const MAX_HOOK_BODY_BYTES: usize = 10 * limits::MIB;
 
 /// Upper bound for reject-policy admission on the synchronous `/handoff`
 /// path. The shortest shipped client deadline is the shell hook's one-second
@@ -2087,7 +2088,7 @@ fn render_handoff_notice(h: &Handoff, now: jiff::Timestamp) -> String {
         .as_millisecond()
         .saturating_sub(h.lifecycle.created_at.as_millisecond())
         .max(0)
-        / 1_000;
+        / time::MILLIS_PER_SECOND as i64;
     format!(
         "📬 ai-memory: a pending handoff `{id}` from `{from}`, left {age} ago. \
          To pick it up, call `memory_handoff_accept` with handoff_id `{id}`.",
@@ -2168,7 +2169,8 @@ async fn render_continuity_notice(
     {
         return None;
     }
-    let age_secs = (now.as_microsecond() - newest.last_activity_us).max(0) / 1_000_000;
+    let age_secs =
+        (now.as_microsecond() - newest.last_activity_us).max(0) / time::MICROS_PER_SECOND as i64;
     let scope = match inbox_scope_names(state, ws, proj).await {
         Some((ws_name, proj_name)) => {
             format!(", workspace {ws_name:?} and project {proj_name:?}")
@@ -2194,14 +2196,14 @@ async fn render_continuity_notice(
 /// `ai-memory-cli` (the dependency runs the other way).
 fn humanize_handoff_age_secs(seconds: i64) -> String {
     let seconds = seconds.max(0);
-    if seconds < 60 {
+    if seconds < time::SECS_PER_MINUTE as i64 {
         return "just now".to_owned();
     }
     let (value, unit) = match seconds {
-        v if v < 3_600 => (v / 60, "minute"),
-        v if v < 86_400 => (v / 3_600, "hour"),
-        v if v < 2_592_000 => (v / 86_400, "day"),
-        v => (v / 2_592_000, "month"),
+        v if v < time::SECS_PER_HOUR as i64 => (v / time::SECS_PER_MINUTE as i64, "minute"),
+        v if v < time::SECS_PER_DAY as i64 => (v / time::SECS_PER_HOUR as i64, "hour"),
+        v if v < 30 * time::SECS_PER_DAY as i64 => (v / time::SECS_PER_DAY as i64, "day"),
+        v => (v / (30 * time::SECS_PER_DAY) as i64, "month"),
     };
     format!("{value} {unit}{} ago", if value == 1 { "" } else { "s" })
 }

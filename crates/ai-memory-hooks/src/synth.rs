@@ -27,6 +27,7 @@ use ai_memory_store::{
 };
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
+use units::time;
 
 use crate::capture_policy::ToolFamily;
 use crate::payload::{is_safe_tool_title, tool_family_from_title};
@@ -712,14 +713,17 @@ fn format_duration(seconds: i64) -> Option<String> {
     if seconds <= 0 {
         return None;
     }
-    if seconds < 60 {
+    if seconds < time::SECS_PER_MINUTE as i64 {
         return Some(format!("{seconds}s"));
     }
-    let minutes = seconds / 60;
-    if minutes < 60 {
+    let minutes = seconds / time::SECS_PER_MINUTE as i64;
+    if minutes < time::SECS_PER_MINUTE as i64 {
         return Some(format!("{minutes}m"));
     }
-    let (hours, rest) = (minutes / 60, minutes % 60);
+    let (hours, rest) = (
+        minutes / time::SECS_PER_MINUTE as i64,
+        minutes % time::SECS_PER_MINUTE as i64,
+    );
     Some(if rest == 0 {
         format!("{hours}h")
     } else {

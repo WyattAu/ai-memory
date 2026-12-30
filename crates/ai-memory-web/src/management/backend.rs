@@ -7,9 +7,10 @@ use axum::{
 };
 use serde_json::Value;
 use tower::ServiceExt;
+use units::limits;
 
 // Fifty bounded observations may include sizeable sanitized bodies.
-const MAX_RESPONSE_BYTES: usize = 8 * 1024 * 1024;
+const MAX_RESPONSE_BYTES: usize = 8 * limits::MIB;
 
 #[derive(Clone)]
 pub(super) struct Client {

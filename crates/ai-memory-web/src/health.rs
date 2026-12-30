@@ -15,6 +15,7 @@ use std::sync::Arc;
 use ai_memory_core::{IngestMetrics, IngestMetricsSnapshot, fix_lines};
 use ai_memory_llm::{ProviderHealth, ProviderHealthSnapshot, ProviderHealthStatus};
 use ai_memory_store::{DerivedIndexStatus, SessionConsolidationQueue, StorageStatus};
+use units::time;
 
 /// Process-side state the server holds outside SQLite, read once per page
 /// load. `serve` implements it over the writer queue, the local hook spool
@@ -143,7 +144,7 @@ pub struct HealthCheck {
 /// pre-compact, session end) or at the threshold catch-up, well inside this.
 /// An unreachable endpoint never charges an attempt, so for it age is the
 /// only signal.
-const SPOOL_STUCK_AFTER_MS: u64 = 15 * 60 * 1000;
+const SPOOL_STUCK_AFTER_MS: u64 = 15 * time::SECS_PER_MINUTE * time::MILLIS_PER_SECOND;
 
 fn spool_is_stuck(spool: &SpoolState) -> bool {
     spool.pending > 0

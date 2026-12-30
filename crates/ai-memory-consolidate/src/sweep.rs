@@ -54,6 +54,7 @@ use ai_memory_wiki::{Wiki, WritePageRequest};
 use jiff::Timestamp;
 use serde::Serialize;
 use thiserror::Error;
+use units::time;
 
 use crate::cold_cluster::{adaptive_eps, dbscan};
 use crate::compaction::build_compacted_markdown;
@@ -337,8 +338,8 @@ pub enum SweepError {
     InvalidLedgerRetention,
 }
 
-const US_PER_DAY: f64 = 86_400_000_000.0;
-const US_PER_DAY_I64: i64 = 86_400_000_000;
+const US_PER_DAY: f64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as f64;
+const US_PER_DAY_I64: i64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
 
 /// Run a sweep against the given workspace/project.
 ///

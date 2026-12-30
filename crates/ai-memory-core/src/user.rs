@@ -26,6 +26,7 @@
 //! / `web_sessions`.
 
 use serde::{Deserialize, Serialize};
+use units::limits;
 
 use crate::{ApiCredentialId, MemoryError, UserId};
 
@@ -45,7 +46,7 @@ pub const EXTERNAL_API_KEY_PREFIX: &str = "amk_";
 pub const MIN_HUMAN_PASSWORD_BYTES: usize = 12;
 
 /// Maximum UTF-8 byte length of a human password.
-pub const MAX_HUMAN_PASSWORD_BYTES: usize = 1024;
+pub const MAX_HUMAN_PASSWORD_BYTES: usize = limits::KIB;
 
 /// Maximum username length. Anything longer is a misconfiguration; the
 /// engine, CLI, and web UI all assume a small username fits in a single

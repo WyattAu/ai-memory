@@ -14,6 +14,7 @@ use std::io::Read;
 
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
+use units::time;
 
 use crate::cli::{
     MessageArgs, MessageCancelArgs, MessageCommand, MessageListArgs, MessagePopArgs,
@@ -167,7 +168,7 @@ async fn list(config: &Config, args: MessageListArgs) -> Result<()> {
         let age_secs = m
             .created_at
             .parse::<jiff::Timestamp>()
-            .map(|ts| now_ms.saturating_sub(ts.as_millisecond()) / 1_000)
+            .map(|ts| now_ms.saturating_sub(ts.as_millisecond()) / time::MILLIS_PER_SECOND as i64)
             .unwrap_or(0);
         let subject = m.subject.as_deref().unwrap_or("(no subject)");
         let (from, to) = if args.outbox {

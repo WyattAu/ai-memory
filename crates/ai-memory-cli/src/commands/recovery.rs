@@ -41,6 +41,7 @@ use ai_memory_workstream::TranscriptCapability;
 use anyhow::{Context as _, Result, anyhow, bail};
 use fs2::FileExt as _;
 use serde::{Deserialize, Serialize};
+use units::{bytes, time};
 
 use crate::cli::RecoverArgs;
 use crate::commands::hook_spool::{self, DrainLockWait, MaxAttempts, RestoreOutcome};
@@ -59,7 +60,7 @@ const JOURNAL_VERSION: u32 = 1;
 pub(crate) const MAX_JOURNAL_ENTRIES: usize = 256;
 /// Refuse to load or overwrite a journal larger than this, mirroring the
 /// client project registry's guard: a swollen file is corruption, not backlog.
-const MAX_JOURNAL_BYTES: u64 = 16 * 1024 * 1024;
+const MAX_JOURNAL_BYTES: u64 = 16 * bytes::MIB;
 /// Reasons remembered per entry across recover attempts.
 const MAX_ENTRY_FAILURES: usize = 3;
 const MAX_FAILURE_REASON_BYTES: usize = 2_048;
@@ -459,10 +460,10 @@ struct RecoverBudgets {
 impl Default for RecoverBudgets {
     fn default() -> Self {
         Self {
-            drain_total: Duration::from_secs(5 * 60),
+            drain_total: Duration::from_secs(5 * time::SECS_PER_MINUTE),
             drain_event_timeout: Duration::from_secs(30),
-            entry_timeout: Duration::from_secs(60),
-            journal_total: Duration::from_secs(10 * 60),
+            entry_timeout: Duration::from_secs(time::SECS_PER_MINUTE),
+            journal_total: Duration::from_secs(10 * time::SECS_PER_MINUTE),
             drain_lock_wait: Duration::from_secs(30),
         }
     }

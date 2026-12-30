@@ -15,6 +15,7 @@
 
 use ai_memory_core::{AgentKind, Sanitizer, truncate_utf8_bytes};
 use serde::{Deserialize, Serialize};
+use units::limits;
 
 use crate::payload::{HookEnvelope, HookEvent};
 
@@ -30,7 +31,7 @@ pub const ASSISTANT_PROTOCOL_VERSION: u8 = 1;
 
 /// Hard ceiling on the raw assistant-message string the client reads before
 /// sanitizing/truncating. Oversized input is treated as absent.
-pub const ASSISTANT_MESSAGE_MAX_INPUT_BYTES: usize = 64 * 1024;
+pub const ASSISTANT_MESSAGE_MAX_INPUT_BYTES: usize = 64 * limits::KIB;
 
 /// Byte cap on the sanitized excerpt the opt-in path persists. Kept equal to
 /// `truncate_excerpt`'s existing 2 KB excerpt contract so Stop bodies do not

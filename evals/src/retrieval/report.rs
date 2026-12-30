@@ -12,6 +12,7 @@
 use std::collections::BTreeMap;
 
 use serde::Serialize;
+use units::time;
 
 use super::ingest::{DatePrefix, IngestMode, IngestStats};
 use super::reachability::{QuestionReach, ReachSlice};
@@ -130,7 +131,7 @@ fn extras_md(r: &Report) -> String {
             i.question_ingest_p95_ms,
             i.request_p50_ms,
             i.request_p95_ms,
-            i.run_wall_ms as f64 / 1000.0,
+            i.run_wall_ms as f64 / time::MILLIS_PER_SECOND as f64,
             i.docs_over_16kib,
         ));
         let raw = r.per_question.iter().filter(|q| q.raw_hits > 0).count();

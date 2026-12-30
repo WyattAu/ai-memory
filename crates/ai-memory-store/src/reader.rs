@@ -21,6 +21,7 @@ use parking_lot::Mutex;
 use rusqlite::types::Value;
 use rusqlite::{Connection, OpenFlags, OptionalExtension, params, params_from_iter};
 use serde::{Deserialize, Serialize};
+use units::time;
 use uuid::Uuid;
 // `ai_memory_core::Tier` is referenced via fully-qualified path inside the
 // DecayCandidate struct definition above to avoid a top-level import
@@ -8727,7 +8728,7 @@ impl ReaderPool {
         self.with_conn(move |conn| {
             let kind_expr = page_kind_expr("path", "frontmatter_json");
             let now_us = jiff::Timestamp::now().as_microsecond();
-            let day_us: i64 = 86_400 * 1_000_000;
+            let day_us: i64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
             let cutoff_7d = now_us - 7 * day_us;
             let cutoff_30d = now_us - 30 * day_us;
 
@@ -8897,7 +8898,7 @@ impl ReaderPool {
         self.with_conn(move |conn| {
             let kind_expr = page_kind_expr("path", "frontmatter_json");
             let now_us = jiff::Timestamp::now().as_microsecond();
-            let day_us: i64 = 86_400 * 1_000_000;
+            let day_us: i64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
             let cutoff_7d = now_us - 7 * day_us;
             let cutoff_30d = now_us - 30 * day_us;
 
@@ -9416,7 +9417,7 @@ impl ReaderPool {
         self.with_conn(move |conn| {
             let kind_expr = page_kind_expr("path", "frontmatter_json");
             let now_us = jiff::Timestamp::now().as_microsecond();
-            let day_us: i64 = 86_400 * 1_000_000;
+            let day_us: i64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
             let cutoff_7d = now_us - 7 * day_us;
             let cutoff_30d = now_us - 30 * day_us;
 
@@ -9614,7 +9615,7 @@ impl ReaderPool {
     ) -> StoreResult<(u64, u64, u64)> {
         self.with_conn(move |conn| {
             let now_us = jiff::Timestamp::now().as_microsecond();
-            let cutoff_30d = now_us - 30 * 86_400 * 1_000_000;
+            let cutoff_30d = now_us - 30 * (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
             let proj = project_id.map(|p| Value::Blob(p.as_bytes().to_vec()));
             let ws = || Value::Blob(workspace_id.as_bytes().to_vec());
             // Optional project filter, anonymous-`?` style. The orphan query
@@ -9762,7 +9763,7 @@ impl ReaderPool {
         let limit = i64::try_from(limit).unwrap_or(i64::MAX);
         self.with_conn(move |conn| {
             let now_us = jiff::Timestamp::now().as_microsecond();
-            let cutoff_30d = now_us - 30 * 86_400 * 1_000_000;
+            let cutoff_30d = now_us - 30 * (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64;
             let proj = project_id.map(|p| Value::Blob(p.as_bytes().to_vec()));
             let ws = || Value::Blob(workspace_id.as_bytes().to_vec());
             // The duplicate list's inner query must see the same repositories

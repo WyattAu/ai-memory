@@ -26,6 +26,7 @@ use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result, bail};
 use serde_json::json;
+use units::limits;
 
 use super::dataset::Question;
 use super::server::EVAL_AUTH_TOKEN;
@@ -90,7 +91,7 @@ impl IngestMode {
 
 /// Server-side user-prompt body cap (`USER_PROMPT_EXCERPT_MAX_BYTES`,
 /// equal to the 16 KiB observation backstop).
-const USER_PROMPT_MAX_BYTES: usize = 16 * 1024;
+const USER_PROMPT_MAX_BYTES: usize = 16 * limits::KIB;
 
 /// Timing and volume for one question's ingest.
 #[derive(Debug, Clone, Default)]

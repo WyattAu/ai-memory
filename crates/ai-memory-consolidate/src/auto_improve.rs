@@ -23,6 +23,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize, de};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
+use units::{limits, time};
 
 use crate::code_fence::CodeFence;
 use crate::path_sanitize::slugify_page_path;
@@ -86,7 +87,7 @@ const MAX_REJECTION_PATH_CHARS: usize = 256;
 const MAX_REJECTION_REASON_CHARS: usize = 512;
 const MAX_REJECTION_FINGERPRINT_CHARS: usize = 128;
 const MAX_REJECTION_SUMMARY_CHARS: usize = 1_024;
-const MAX_EVAL_STDOUT_BYTES: usize = 64 * 1024;
+const MAX_EVAL_STDOUT_BYTES: usize = 64 * limits::KIB;
 const MAX_EVAL_REASON_CHARS: usize = 2_048;
 
 /// Default confidence floor for staged auto-improvement proposals.
@@ -1309,10 +1310,7 @@ pub(crate) async fn load_rejection_context(
         return Ok(Vec::new());
     }
     let age_micros = i64::from(cfg.rejection_context_days)
-        .saturating_mul(24)
-        .saturating_mul(60)
-        .saturating_mul(60)
-        .saturating_mul(1_000_000);
+        .saturating_mul((time::SECS_PER_DAY * time::MICROS_PER_SECOND) as i64);
     let since = jiff::Timestamp::now()
         .as_microsecond()
         .saturating_sub(age_micros);
@@ -2271,7 +2269,7 @@ fn session_duration_from_span(first: Option<i64>, last: Option<i64>) -> u64 {
         return 0;
     };
     let diff_us = last.saturating_sub(first);
-    u64::try_from(diff_us / 1_000_000).unwrap_or(0)
+    u64::try_from(diff_us / (time::MICROS_PER_SECOND as i64)).unwrap_or(0)
 }
 
 pub(crate) fn estimate_tokens(text: &str) -> usize {

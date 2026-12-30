@@ -13,12 +13,13 @@ use std::path::{Path, PathBuf};
 use anyhow::{Context, Result, bail};
 use fs2::FileExt as _;
 use serde::{Deserialize, Serialize};
+use units::bytes;
 
 use crate::config::Config;
 use crate::http_client::ServerEndpoint;
 
 const REGISTRY_VERSION: u32 = 1;
-const MAX_REGISTRY_BYTES: u64 = 4 * 1024 * 1024;
+const MAX_REGISTRY_BYTES: u64 = 4 * bytes::MIB;
 const MAX_LINKS: usize = 10_000;
 /// Oldest records are evicted first; an evicted session only loses the
 /// mismatch check and falls back to the pre-record behavior.

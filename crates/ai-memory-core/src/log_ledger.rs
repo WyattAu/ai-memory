@@ -19,6 +19,8 @@
 //! between the surface that indexes ledgers and the surface that deletes
 //! them.
 
+use units::limits;
+
 /// Upper bound on frontmatter lines scanned by [`body_opens_with_log_ledger`].
 /// Conformant OKF frontmatter is a handful of keys; this is slack, not a
 /// format limit.
@@ -34,7 +36,7 @@ pub const MAX_FRONTMATTER_LINES: usize = 64;
 /// and a store can hold tens of gigabytes of them. A caller holding the body
 /// already (the store) and a caller reading it off disk (the indexer) both
 /// need it, so the bound lives with the predicate.
-pub const GATE_PREFIX_BYTES: usize = 8 * 1024;
+pub const GATE_PREFIX_BYTES: usize = 8 * limits::KIB;
 
 /// Opening line of a hook log entry. The ledger is `## [ts] ...` entries and
 /// never YAML frontmatter.

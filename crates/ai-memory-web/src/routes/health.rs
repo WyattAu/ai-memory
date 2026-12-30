@@ -17,6 +17,7 @@ use axum::Extension;
 use axum::extract::State;
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{Html, IntoResponse, Response};
+use units::time;
 
 use crate::health::{EmbedderIdentity, HealthSnapshot, ProcessState, checks};
 use crate::state::WebState;
@@ -140,12 +141,12 @@ fn age(ms: Option<u64>) -> String {
     let Some(ms) = ms else {
         return "n/a".to_owned();
     };
-    let secs = ms / 1000;
+    let secs = ms / time::MILLIS_PER_SECOND;
     match secs {
-        0..60 => format!("{secs}s"),
-        60..3600 => format!("{}m", secs / 60),
-        3600..86_400 => format!("{}h", secs / 3600),
-        _ => format!("{}d", secs / 86_400),
+        0..time::SECS_PER_MINUTE => format!("{secs}s"),
+        time::SECS_PER_MINUTE..time::SECS_PER_HOUR => format!("{}m", secs / time::SECS_PER_MINUTE),
+        time::SECS_PER_HOUR..time::SECS_PER_DAY => format!("{}h", secs / time::SECS_PER_HOUR),
+        _ => format!("{}d", secs / time::SECS_PER_DAY),
     }
 }
 

@@ -7,6 +7,7 @@ use askama::Template;
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::Html;
+use units::bytes;
 
 use crate::state::WebState;
 use crate::templates::{
@@ -115,8 +116,8 @@ fn human_bytes(bytes: u64) -> String {
     const UNITS: [&str; 4] = ["B", "KB", "MB", "GB"];
     let mut value = bytes as f64;
     let mut unit = 0;
-    while value >= 1024.0 && unit < UNITS.len() - 1 {
-        value /= 1024.0;
+    while value >= bytes::KIB as f64 && unit < UNITS.len() - 1 {
+        value /= bytes::KIB as f64;
         unit += 1;
     }
     if unit == 0 {

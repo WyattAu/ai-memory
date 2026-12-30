@@ -3,13 +3,14 @@
 use ai_memory_core::AgentKind;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Map, Value, json};
+use units::limits;
 
 /// Maximum number of `ignore_paths` entries (entries, not bytes).
 pub const MAX_IGNORE_PATTERNS: usize = 128;
 /// Maximum Unicode scalar characters in one pattern.
 pub const MAX_IGNORE_PATTERN_CHARS: usize = 1_024;
 /// Marker readers must enforce this maximum byte read before parsing.
-pub const MAX_MARKER_BYTES: usize = 64 * 1024;
+pub const MAX_MARKER_BYTES: usize = 64 * limits::KIB;
 /// Maximum Unicode scalar characters accepted in an extracted candidate path.
 pub const MAX_CANDIDATE_PATH_CHARS: usize = 4_096;
 /// Maximum direct path candidates accepted from one recognized file tool call.

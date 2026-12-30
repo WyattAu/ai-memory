@@ -27,6 +27,7 @@ use std::io::{BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::{Component, Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
+use units::{bytes, limits};
 
 use crate::payload::HookEvent;
 
@@ -281,11 +282,11 @@ pub const ANTIGRAVITY_TRANSCRIPT_FILES: [&str; 2] = ["transcript.jsonl", "transc
 /// Bytes of transcript one hook reads at most. Tool output makes most of the
 /// file, so a turn's new prompt sits near where the previous read stopped;
 /// a backlog is picked up by the following hooks.
-pub const MAX_TRANSCRIPT_SCAN_BYTES: u64 = 8 * 1024 * 1024;
+pub const MAX_TRANSCRIPT_SCAN_BYTES: u64 = 8 * bytes::MIB;
 
 /// Longest transcript line that is parsed. Longer lines (large tool output)
 /// are skipped without being held in memory.
-pub const MAX_TRANSCRIPT_LINE_BYTES: usize = 1024 * 1024;
+pub const MAX_TRANSCRIPT_LINE_BYTES: usize = limits::MIB;
 
 /// Prompts one read returns at most; the cursor stops after the last one.
 pub const MAX_TRANSCRIPT_PROMPTS: usize = 64;
@@ -499,7 +500,7 @@ pub fn read_transcript_prompts(path: &Path, cursor: &TranscriptCursor) -> Option
     if head.is_some() {
         next.head = head;
     }
-    let mut reader = BufReader::with_capacity(64 * 1024, file);
+    let mut reader = BufReader::with_capacity(64 * limits::KIB, file);
     reader.seek(SeekFrom::Start(next.offset)).ok()?;
     let start = next.offset;
     let mut scanned = 0_u64;

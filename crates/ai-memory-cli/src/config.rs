@@ -24,6 +24,7 @@ use figment::{
 };
 use secrecy::{ExposeSecret, SecretString};
 use serde::{Deserialize, Serialize};
+use units::{limits, time};
 
 /// Default HTTP bind address for the local single-user server.
 pub const DEFAULT_BIND: &str = "127.0.0.1:49374";
@@ -32,7 +33,7 @@ pub const DEFAULT_BIND: &str = "127.0.0.1:49374";
 /// accepted `serve` connection. Conservative: long enough to never fire on a
 /// live, merely-quiet MCP/hook connection, short enough that a dead peer's
 /// fd is reclaimed in minutes rather than the OS default of ~2 hours (#792).
-pub const DEFAULT_TCP_KEEPALIVE_SECS: u64 = 60;
+pub const DEFAULT_TCP_KEEPALIVE_SECS: u64 = time::SECS_PER_MINUTE;
 
 /// Default base URL used by thin-client CLI subcommands.
 pub const DEFAULT_SERVER_URL: &str = "http://127.0.0.1:49374";
@@ -1505,7 +1506,7 @@ fn validate_run_profiles(run: &RunSettings) -> Result<()> {
     const MAX_PROFILE_NAME: usize = 64;
     const MAX_ENV_PER_PROFILE: usize = 128;
     const MAX_ENV_KEY: usize = 256;
-    const MAX_ENV_VALUE: usize = 64 * 1024;
+    const MAX_ENV_VALUE: usize = 64 * limits::KIB;
 
     if run.profiles.len() > MAX_PROFILES {
         anyhow::bail!("run.profiles may contain at most {MAX_PROFILES} profiles");
@@ -1751,7 +1752,7 @@ impl Default for AutoImproveSchedulerSettings {
     fn default() -> Self {
         Self {
             enabled: true,
-            interval_secs: 3_600,
+            interval_secs: time::SECS_PER_HOUR,
             max_sessions_per_tick: 1,
             min_session_age_secs: 600,
             experience_every_sessions: 0,
@@ -1888,8 +1889,8 @@ impl Default for MaintenanceSettings {
     fn default() -> Self {
         Self {
             enabled: true,
-            forget_sweep_interval_secs: 86_400,
-            lint_interval_secs: 86_400,
+            forget_sweep_interval_secs: time::SECS_PER_DAY,
+            lint_interval_secs: time::SECS_PER_DAY,
             embedding_backfill_interval_secs: 0,
             reconcile_tombstones_deleted_pages: false,
         }
@@ -1952,7 +1953,7 @@ impl Default for DreamSettings {
             enabled: false,
             // A conservative default cadence: the job wakes hourly to check
             // whether the box has been idle long enough to run.
-            interval_secs: 3_600,
+            interval_secs: time::SECS_PER_HOUR,
             idle_window_secs: 0,
             min_pts: 0,
             max_eps: 0.0,
@@ -1967,7 +1968,7 @@ impl DreamSettings {
     #[must_use]
     pub fn effective_interval_secs(self) -> u64 {
         if self.interval_secs == 0 {
-            3_600
+            time::SECS_PER_HOUR
         } else {
             self.interval_secs
         }

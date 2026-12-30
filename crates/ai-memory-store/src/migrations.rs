@@ -79,7 +79,11 @@ fn repair_known_migration_checksums(conn: &mut rusqlite::Connection) -> StoreRes
     known.push((
         V62_VERSION as i32,
         V62_NAME.to_owned(),
-        checksum_for_sql(V62_VERSION as i32, V62_NAME, &original_v62.replace('\n', "\r\n")),
+        checksum_for_sql(
+            V62_VERSION as i32,
+            V62_NAME,
+            &original_v62.replace('\n', "\r\n"),
+        ),
         v62.checksum(),
     ));
 
@@ -2017,7 +2021,11 @@ mod tests {
             .map(refinery::Migration::version)
             .unwrap();
         let mut conn = Connection::open_in_memory().unwrap();
-        run_to(&mut conn, u32::try_from(coordinate_version - 1).unwrap_or(0)).unwrap();
+        run_to(
+            &mut conn,
+            u32::try_from(coordinate_version - 1).unwrap_or(0),
+        )
+        .unwrap();
         let workspace_id = [8_u8; 16];
         let project_id = [9_u8; 16];
         conn.execute(

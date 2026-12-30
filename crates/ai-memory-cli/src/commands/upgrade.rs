@@ -37,6 +37,7 @@ use clap::ValueEnum;
 use flate2::read::GzDecoder;
 use sha2::{Digest, Sha256};
 use tracing::info;
+use units::{bytes, limits};
 
 use crate::cli::{AgentChoice, HookInstallScope, InstallHooksArgs, UpgradeArgs};
 use crate::commands::install_hooks;
@@ -49,13 +50,13 @@ const USER_AGENT: &str = concat!("ai-memory-cli/", env!("CARGO_PKG_VERSION"));
 /// or tag JSON). Current release archives are ~15–17 MiB; 128 MiB leaves
 /// headroom while refusing multi-GB DoS if a mirror or compromised host
 /// advertises / streams an oversized payload.
-const MAX_RELEASE_DOWNLOAD_BYTES: usize = 128 * 1024 * 1024;
+const MAX_RELEASE_DOWNLOAD_BYTES: usize = 128 * limits::MIB;
 /// Refuse an archive whose directory contains an unreasonable number of
 /// records, even when every individual path is allowed.
 const MAX_RELEASE_ARCHIVE_ENTRIES: usize = 4_096;
 /// Limit declared expanded bytes separately from the compressed HTTP body so
 /// an otherwise valid-looking archive cannot exhaust the install disk.
-const MAX_RELEASE_EXPANDED_BYTES: u64 = 512 * 1024 * 1024;
+const MAX_RELEASE_EXPANDED_BYTES: u64 = 512 * bytes::MIB;
 const HTTP_TIMEOUT_SECS: u64 = 120;
 #[cfg(unix)]
 const UNIX_EXECUTABLE_MODE: u32 = 0o755;

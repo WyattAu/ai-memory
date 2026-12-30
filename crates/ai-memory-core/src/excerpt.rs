@@ -14,6 +14,7 @@
 
 use crate::profile::is_metadata_field;
 use crate::sanitize::truncate_utf8_bytes;
+use units::limits;
 
 /// Longest L0 excerpt, in UTF-8 bytes (ellipsis included).
 pub const BRIEF_L0_MAX_BYTES: usize = 256;
@@ -26,7 +27,7 @@ pub const BRIEF_L1_MAX_BYTES: usize = 500;
 /// [`BRIEF_L1_MAX_BYTES`] long, so the walk never needs the rest of a large
 /// page, and bounding it keeps every session start cheap however big the
 /// standing pages grow.
-const PROSE_SCAN_MAX_BYTES: usize = 16 * 1024;
+const PROSE_SCAN_MAX_BYTES: usize = 16 * limits::KIB;
 
 /// Prefix of the footer A2 compaction stamps on a compacted body. It is
 /// chrome about the page, not the page's prose, so the walk skips it.

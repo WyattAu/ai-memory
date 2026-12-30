@@ -13,6 +13,7 @@ description = "SQLite storage layer with single-writer actor and FTS5/sqlite-vec
 
 [dependencies]
 ai-memory-core.workspace = true
+units-kit.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true
 serde.workspace = true

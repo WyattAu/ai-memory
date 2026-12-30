@@ -26,11 +26,12 @@ use ai_memory_core::repository_identity::{
     IdentitySource, IdentityStyle, MARKER_FILENAME, MarkerAliases, RepositoryIdentity,
     accept_wire_identity,
 };
+use units::limits;
 
 const MAX_HOME_ROUTES: usize = 64;
 const MAX_ROUTE_SELECTOR_BYTES: usize = 512;
 const MAX_ROUTE_VALUE_BYTES: usize = 512;
-const MAX_HOME_ROUTE_FILE_BYTES: usize = 64 * 1024;
+const MAX_HOME_ROUTE_FILE_BYTES: usize = 64 * limits::KIB;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct InvalidHomeRoutes;

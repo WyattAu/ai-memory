@@ -1,6 +1,7 @@
 //! Subcommand implementations.
 
 use anyhow::{Context, Result, anyhow, bail};
+use units::time;
 
 use crate::config::Config;
 
@@ -155,13 +156,13 @@ pub mod write_page;
 /// a skewed timestamp must not render as an enormous age.
 pub(crate) fn humanize_age_secs(seconds: i64) -> String {
     let seconds = seconds.max(0);
-    if seconds < 60 {
+    if seconds < time::SECS_PER_MINUTE as i64 {
         return "just now".to_owned();
     }
     let (value, unit) = match seconds {
-        v if v < 3_600 => (v / 60, "minute"),
-        v if v < 86_400 => (v / 3_600, "hour"),
-        v if v < 2_592_000 => (v / 86_400, "day"),
+        v if v < time::SECS_PER_HOUR as i64 => (v / time::SECS_PER_MINUTE as i64, "minute"),
+        v if v < time::SECS_PER_DAY as i64 => (v / time::SECS_PER_HOUR as i64, "hour"),
+        v if v < 2_592_000 => (v / time::SECS_PER_DAY as i64, "day"),
         v => (v / 2_592_000, "month"),
     };
     format!("{value} {unit}{} ago", if value == 1 { "" } else { "s" })

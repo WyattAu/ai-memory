@@ -7,9 +7,10 @@
 //! or CPU on a page nobody can read as a diff anyway.
 
 use serde::Serialize;
+use units::limits;
 
 /// Largest side, in bytes, the diff accepts.
-pub(crate) const MAX_INPUT_BYTES: usize = 512 * 1024;
+pub(crate) const MAX_INPUT_BYTES: usize = 512 * limits::KIB;
 /// Largest side, in lines, the diff accepts.
 pub(crate) const MAX_INPUT_LINES: usize = 10_000;
 /// Most line edits the search explores before giving up. Its trace keeps one

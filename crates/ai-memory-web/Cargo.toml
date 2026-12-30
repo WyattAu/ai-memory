@@ -18,6 +18,7 @@ ai-memory-core.workspace = true
 ai-memory-llm.workspace = true
 ai-memory-store.workspace = true
 ai-memory-wiki.workspace = true
+units-kit.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true
 serde.workspace = true

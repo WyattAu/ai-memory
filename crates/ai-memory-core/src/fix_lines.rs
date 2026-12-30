@@ -1,6 +1,8 @@
 //! Operator fix commands shared by `ai-memory status` and the web health
 //! page, so both print the same line for the same condition.
 
+use units::bytes;
+
 /// Returns reclaimable SQLite pages to the filesystem.
 pub const COMPACT: &str = "ai-memory compact --confirm";
 
@@ -21,7 +23,7 @@ pub const RECLAIM_ADVICE_PCT: f64 = 20.0;
 
 /// …and only when the absolute figure is worth a stall. 20% of a 4 MiB
 /// database is not a reason to block every write.
-pub const RECLAIM_ADVICE_MIN_BYTES: u64 = 64 * 1024 * 1024;
+pub const RECLAIM_ADVICE_MIN_BYTES: u64 = 64 * bytes::MIB;
 
 /// Whether `reclaimable_bytes` of a `database_bytes` file is worth
 /// suggesting [`COMPACT`] for.

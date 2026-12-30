@@ -33,6 +33,7 @@ use std::time::Duration;
 use ai_memory_core::PagePath;
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
+use units::limits;
 
 use crate::error::WikiError;
 use crate::{Markdown, WikiResult};
@@ -334,7 +335,7 @@ pub const MAX_ASYNC_ADMISSION_IN_FLIGHT: usize = 256;
 /// would force the engine to buffer them mid-write. Anything beyond
 /// this is treated as malformed and the response is ignored — same
 /// safety profile as a 4xx under `FailurePolicy::Ignore`.
-pub const MAX_RESPONSE_BYTES: usize = 1024 * 1024;
+pub const MAX_RESPONSE_BYTES: usize = limits::MIB;
 
 /// The chain. Cloneable (cheap — `Arc<Vec<…>>` + `reqwest::Client`).
 #[derive(Clone, Debug)]

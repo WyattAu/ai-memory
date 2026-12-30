@@ -27,6 +27,7 @@ use axum::extract::{Query, State};
 use axum::http::StatusCode;
 use axum::response::{Html, IntoResponse, Response};
 use serde::Deserialize;
+use units::time;
 
 use crate::markdown;
 use crate::state::WebState;
@@ -222,7 +223,7 @@ pub(crate) async fn handler(
             };
             if let Some(started) = started {
                 timings = Some(StreamTimings {
-                    fts_ms: Some(started.elapsed().as_secs_f64() * 1000.0),
+                    fts_ms: Some(started.elapsed().as_secs_f64() * time::MILLIS_PER_SECOND as f64),
                     ..StreamTimings::default()
                 });
                 streams_active = vec!["fts"];

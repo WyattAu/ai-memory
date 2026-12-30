@@ -2,6 +2,7 @@
 
 use anyhow::{Result, bail};
 use serde::Serialize;
+use units::bytes;
 
 use crate::cli::CompactArgs;
 use crate::config::Config;
@@ -65,7 +66,7 @@ pub async fn run(config: &Config, args: CompactArgs) -> Result<()> {
 /// Render a byte count for humans. Binary units, one decimal above KiB.
 pub(crate) fn human_bytes(bytes: u64) -> String {
     const UNITS: [&str; 5] = ["B", "KiB", "MiB", "GiB", "TiB"];
-    if bytes < 1024 {
+    if bytes < bytes::KIB {
         return format!("{bytes} B");
     }
     let mut value = bytes as f64;
@@ -75,7 +76,7 @@ pub(crate) fn human_bytes(bytes: u64) -> String {
     // up at format time, printing a magnitude that belongs to the next unit
     // (1 MiB − 6 bytes came out as `1024.0 KiB`).
     while (value * 10.0).round() >= 10240.0 && unit < UNITS.len() - 1 {
-        value /= 1024.0;
+        value /= bytes::KIB as f64;
         unit += 1;
     }
     format!("{value:.1} {}", UNITS[unit])

@@ -27,6 +27,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use fs2::FileExt as _;
 use serde::{Deserialize, Serialize};
+use units::{bytes, limits, time};
 
 use super::hook_capture::{BatchOutcome, PostOutcome, build_client, post_batch, post_hook};
 
@@ -50,7 +51,7 @@ impl MaxAttempts {
 }
 /// Drop a spooled event older than this regardless of attempts (7 days), so a
 /// long-dead instance can't leave the spool growing without bound.
-const MAX_AGE_MS: u64 = 7 * 24 * 60 * 60 * 1000;
+const MAX_AGE_MS: u64 = 7 * time::SECS_PER_DAY * time::MILLIS_PER_SECOND;
 /// Hard cap on queued events per data dir. Once full, enqueue preserves the
 /// existing backlog and drops the new event so a down server cannot grow the
 /// hook spool without bound.
@@ -66,7 +67,7 @@ const MAX_BATCH_ITEMS: usize = 256;
 /// Soft byte budget for one `/hook/batch` body — stays under the server's 10 MiB
 /// `DefaultBodyLimit` with margin for JSON framing. A chunk always carries at
 /// least one event even if that event alone exceeds this.
-const MAX_BATCH_BYTES: usize = 8 * 1024 * 1024;
+const MAX_BATCH_BYTES: usize = 8 * limits::MIB;
 const RECOVERY_DIR: &str = ".recovery";
 const RECOVERY_MATCH_FILE: &str = ".active";
 const RECOVERY_COMPLETED_FILE: &str = ".completed";
@@ -75,11 +76,11 @@ const SPOOL_CAPACITY_LOCK_FILE: &str = ".capacity.lock";
 /// well inside the hook's ~200 ms budget; past it the event is spooled anyway
 /// (the cap is a soft bound), never discarded.
 const SPOOL_CAPACITY_LOCK_WAIT: Duration = Duration::from_millis(50);
-const MAX_SPOOL_ENTRY_BYTES: u64 = 10 * 1024 * 1024;
+const MAX_SPOOL_ENTRY_BYTES: u64 = 10 * bytes::MIB;
 /// A live enqueuer may still own its `*.json.tmp`; only recover one after a
 /// much longer interval than the hook's normal write and fsync latency.
-const STRANDED_TEMP_GRACE_MS: u64 = 5 * 60 * 1000;
-const RECOVERY_TOMBSTONE_AGE_MS: u64 = 24 * 60 * 60 * 1000;
+const STRANDED_TEMP_GRACE_MS: u64 = 5 * time::SECS_PER_MINUTE * time::MILLIS_PER_SECOND;
+const RECOVERY_TOMBSTONE_AGE_MS: u64 = time::SECS_PER_DAY * time::MILLIS_PER_SECOND;
 const MAX_RECOVERY_TOMBSTONES: usize = 512;
 const MAX_RECOVERY_SWEEP_DIRS: usize = 1_024;
 

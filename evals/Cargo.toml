@@ -14,6 +14,7 @@ path = "src/main.rs"
 ai-memory-core.workspace = true
 ai-memory-llm.workspace = true
 ai-memory-consolidate.workspace = true
+units-kit.workspace = true
 
 anyhow.workspace = true
 clap.workspace = true

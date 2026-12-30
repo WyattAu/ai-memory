@@ -28,12 +28,13 @@ use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
 use tracing::warn;
+use units::limits;
 
 const MAX_EVENTS_PER_FINISH: usize = 4_096;
-const MAX_EVENT_CONTENT_BYTES: usize = 64 * 1024;
+const MAX_EVENT_CONTENT_BYTES: usize = 64 * limits::KIB;
 const MAX_EVENT_ID_BYTES: usize = 512;
 const MAX_NAME_BYTES: usize = 256;
-const MAX_CWD_BYTES: usize = 16 * 1024;
+const MAX_CWD_BYTES: usize = 16 * limits::KIB;
 
 /// State shared by the managed-workstream HTTP endpoints.
 #[derive(Clone)]

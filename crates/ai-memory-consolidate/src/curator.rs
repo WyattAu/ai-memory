@@ -6,10 +6,11 @@ use ai_memory_core::{ProjectId, Tier, WorkspaceId};
 use ai_memory_store::{DecayParams, ReaderPool, retention_score_with_breadth};
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
+use units::time;
 
 use crate::sweep::access_breadth_for_scoring;
 
-const US_PER_DAY: f64 = 86_400_000_000.0;
+const US_PER_DAY: f64 = (time::SECS_PER_DAY * time::MICROS_PER_SECOND) as f64;
 
 /// Parameters for one curator report run.
 #[derive(Debug, Clone, Serialize, Deserialize)]
