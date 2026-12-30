@@ -52,7 +52,7 @@ to remember or annotate something permanently. For an explicitly time-bounded no
 set `expires_at`; expired pages are hidden from normal reads and deleted by the next
 forget sweep, and a TTL outranks `pinned`. ai-memory is the cross-harness memory of
 record for this project: if the harness you run in has its own local memory feature,
-do not keep durable project facts there in parallel; a harness-local store is
+do not keep durable project facts there in parallel — a harness-local store is
 invisible to every other agent and fragments continuity, so capture them here instead.
 A reviewed decision record kept in the repository (an ADR directory, a Keep the Why
 `context/` tree) is not a harness-local store: when the project keeps one, record
@@ -111,7 +111,7 @@ developer's own `CLAUDE.local.md`) load the same rules at session start.
 
 If the rule is a standing *user/team* preference that should apply to
 every project (tech choices, code style, personal conventions), save it
-to ai-memory's cross-project profile instead (`scope: "profile"`); the
+to ai-memory's cross-project profile instead (`scope: "profile"`) — the
 durable-pages skill covers how. Every project receives the profile as
 defaults at session start, below its own rules file.
 
