@@ -24,14 +24,14 @@
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
 <tr><td>cargo.version.published</td><td>1.0.5</td><td></td></tr>
-<tr><td>downloads</td><td>679</td><td><sub>=</sub></td></tr>
+<tr><td>downloads</td><td>680</td><td><sub>=</sub></td></tr>
 <tr><td>crate_count</td><td>1</td><td><sub>=</sub></td></tr>
-<tr><td>ci.pass_rate.30d</td><td>80.0 %</td><td><sub>↑</sub></td></tr>
-<tr><td>ci.runs_completed.30d</td><td>10</td><td><sub>↑</sub></td></tr>
+<tr><td>ci.pass_rate.30d</td><td>83.3 %</td><td><sub>↑</sub></td></tr>
+<tr><td>ci.runs_completed.30d</td><td>12</td><td><sub>↑</sub></td></tr>
 <tr><td>security.advisories.open</td><td>1</td><td><sub>↓</sub></td></tr>
 <tr><td>advisories vulns</td><td>1</td><td></td></tr>
 <tr><td>advisories warnings</td><td>2</td><td></td></tr>
-<tr><td>code.lines</td><td>547,502</td><td><sub>↑</sub></td></tr>
+<tr><td>code.lines</td><td>547,644</td><td><sub>↑</sub></td></tr>
 <tr><td>code.files</td><td>529</td><td><sub>=</sub></td></tr>
 <tr><td>code.unsafe_blocks</td><td>48</td><td><sub>=</sub></td></tr>
 <tr><td>code.unwraps</td><td>26,194</td><td><sub>↑</sub></td></tr>
@@ -61,7 +61,7 @@
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| ai-memory | 1.0.5 | 679 | 0 | 0 | n/a | 0 | false | false |
+| ai-memory | 1.0.5 | 680 | 0 | 0 | n/a | 0 | false | false |
 </details>
 
 ```mermaid
@@ -86,7 +86,7 @@ xychart-beta
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| ai-memory | 1.0.5 | 679 | 0 | 0 | n/a | 0 | false | false |
+| ai-memory | 1.0.5 | 680 | 0 | 0 | n/a | 0 | false | false |
 </details>
 <!-- estate-metrics managed: end -->
 

@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-30T05:05:18Z",
-    "commit": "ce7371e30",
+    "collected_at": "2026-12-30T18:48:40Z",
+    "commit": "f0999974f",
     "families": {
       "bench": {
         "data": {
@@ -11,39 +11,39 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-30T05:04:40Z",
+        "updated_at": "2026-12-30T18:48:20Z",
         "ver": 1
       },
       "cargo": {
         "data": {
           "crate": "ai-memory",
-          "downloads": 679,
-          "downloads_recent": 110,
+          "downloads": 680,
+          "downloads_recent": 111,
           "source": "https://crates.io/crates/ai-memory",
           "status": "ok",
-          "version_local": "3.2.4",
+          "version_local": "3.2.5-wyatt.1",
           "version_published": "1.0.5",
           "workspace_crates": 1
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-30T05:04:33Z",
+        "updated_at": "2026-12-30T18:48:16Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": null,
-          "pass_rate": 0.8,
+          "pass_rate": 0.833,
           "repo": "WyattAu/ai-memory",
-          "runs_completed": 10,
-          "runs_success": 8,
+          "runs_completed": 12,
+          "runs_success": 10,
           "source": "https://github.com/WyattAu/ai-memory/actions",
           "status": "ok",
           "window_days": 30
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-30T05:04:34Z",
+        "updated_at": "2026-12-30T18:48:17Z",
         "ver": 1
       },
       "code": {
@@ -51,7 +51,7 @@
           "edition": "2024",
           "features": 0,
           "files": 529,
-          "lines": 547502,
+          "lines": 547644,
           "msrv": "1.95",
           "source": "source scan + Cargo.toml",
           "status": "ok",
@@ -60,7 +60,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-30T05:04:38Z",
+        "updated_at": "2026-12-30T18:48:19Z",
         "ver": 1
       },
       "competitors": {
@@ -69,7 +69,7 @@
             {
               "crate": "ai-memory",
               "direct_deps": 0,
-              "downloads": 679,
+              "downloads": 680,
               "github": "WyattAu/ai-memory",
               "license": "MIT",
               "msrv": "n/a",
@@ -86,7 +86,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-30T05:04:39Z",
+        "updated_at": "2026-12-30T18:48:20Z",
         "ver": 1
       },
       "docs": {
@@ -100,21 +100,21 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-30T05:04:39Z",
+        "updated_at": "2026-12-30T18:48:20Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 2266,
+          "commits_90d": 2173,
           "contributors": 203,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
           "status": "ok",
-          "tags": 176
+          "tags": 177
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-30T05:04:40Z",
+        "updated_at": "2026-12-30T18:48:20Z",
         "ver": 1
       },
       "graph": {
@@ -209,7 +209,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-30T05:04:40Z",
+        "updated_at": "2026-12-30T18:48:20Z",
         "ver": 1
       },
       "platform": {
@@ -228,7 +228,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-30T05:04:38Z",
+        "updated_at": "2026-12-30T18:48:19Z",
         "ver": 1
       },
       "progress": {
@@ -236,7 +236,7 @@
           "files": 529,
           "fixme": 0,
           "hack": 0,
-          "lines": 547502,
+          "lines": 547644,
           "open_issues": 0,
           "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
           "status": "ok",
@@ -244,7 +244,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.progress",
-        "updated_at": "2026-12-30T05:04:41Z",
+        "updated_at": "2026-12-30T18:48:21Z",
         "ver": 1
       },
       "secrets": {
@@ -256,7 +256,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.secrets",
-        "updated_at": "2026-12-30T05:05:17Z",
+        "updated_at": "2026-12-30T18:48:39Z",
         "ver": 1
       },
       "security": {
@@ -276,7 +276,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-30T05:04:37Z",
+        "updated_at": "2026-12-30T18:48:18Z",
         "ver": 1
       },
       "size": {
@@ -286,7 +286,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-30T05:04:40Z",
+        "updated_at": "2026-12-30T18:48:20Z",
         "ver": 1
       }
     },
@@ -505,7 +505,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/ai-memory",
         "unit": "count",
-        "value": 679
+        "value": 680
       },
       {
         "label": "measured",
@@ -519,14 +519,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/ai-memory/actions",
         "unit": "ratio",
-        "value": 0.8
+        "value": 0.833
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/ai-memory/actions",
         "unit": "count",
-        "value": 10
+        "value": 12
       },
       {
         "label": "measured",
@@ -554,7 +554,7 @@
         "name": "code.lines",
         "source": "source scan + Cargo.toml",
         "unit": "count",
-        "value": 547502
+        "value": 547644
       },
       {
         "label": "measured",
@@ -639,6 +639,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-30T05:05:18Z",
+  "updated_at": "2026-12-30T18:48:40Z",
   "ver": 1
 }
