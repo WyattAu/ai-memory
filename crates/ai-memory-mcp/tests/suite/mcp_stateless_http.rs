@@ -473,10 +473,13 @@ async fn generic_machine_client_writes_queries_and_claims_a_handoff() {
 }
 
 /// Contrast / guard: with `--http-stateful` (session mode), the same
-/// session-less `tools/call` is rejected with 422 "Unexpected message,
-/// expect initialize request" — the exact symptom from issue #3. This
-/// proves the default flip is what resolves it, and pins the opt-in
-/// behaviour so a future change to the default can't silently regress it.
+/// session-less `tools/call` is rejected with 400 "Session ID is required".
+/// This proves the default flip is what resolves issue #3's symptom, and
+/// pins the opt-in behaviour so a future change to the default can't
+/// silently regress it. (rmcp 3.17 moved the rejection from its
+/// initialization gate — 422 "expect initialize request" — to its session
+/// manager — 400 "Session ID is required"; the call was and is refused
+/// either way.)
 #[tokio::test]
 async fn stateful_tools_call_without_session_is_rejected() {
     let tmp = TempDir::new().unwrap();
@@ -489,13 +492,13 @@ async fn stateful_tools_call_without_session_is_rejected() {
         .unwrap();
     assert_eq!(
         resp.status(),
-        StatusCode::UNPROCESSABLE_ENTITY,
+        StatusCode::BAD_REQUEST,
         "stateful mode must reject a session-less tools/call"
     );
     let body = body_string(resp).await;
     assert!(
-        body.contains("initialize"),
-        "stateful rejection should mention the missing initialize: {body}"
+        body.contains("Session ID is required"),
+        "stateful rejection should name the missing session: {body}"
     );
 }
 
