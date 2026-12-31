@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-30T18:48:40Z",
-    "commit": "f0999974f",
+    "collected_at": "2026-12-31T05:03:10Z",
+    "commit": "c6e3f1fab",
     "families": {
       "bench": {
         "data": {
@@ -11,14 +11,14 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-30T18:48:20Z",
+        "updated_at": "2026-12-31T05:02:40Z",
         "ver": 1
       },
       "cargo": {
         "data": {
           "crate": "ai-memory",
           "downloads": 680,
-          "downloads_recent": 111,
+          "downloads_recent": 110,
           "source": "https://crates.io/crates/ai-memory",
           "status": "ok",
           "version_local": "3.2.5-wyatt.1",
@@ -27,23 +27,23 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-30T18:48:16Z",
+        "updated_at": "2026-12-31T05:02:34Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": null,
-          "pass_rate": 0.833,
+          "pass_rate": 0.846,
           "repo": "WyattAu/ai-memory",
-          "runs_completed": 12,
-          "runs_success": 10,
+          "runs_completed": 13,
+          "runs_success": 11,
           "source": "https://github.com/WyattAu/ai-memory/actions",
           "status": "ok",
           "window_days": 30
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-30T18:48:17Z",
+        "updated_at": "2026-12-31T05:02:35Z",
         "ver": 1
       },
       "code": {
@@ -60,7 +60,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-30T18:48:19Z",
+        "updated_at": "2026-12-31T05:02:38Z",
         "ver": 1
       },
       "competitors": {
@@ -86,7 +86,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-30T18:48:20Z",
+        "updated_at": "2026-12-31T05:02:39Z",
         "ver": 1
       },
       "docs": {
@@ -100,12 +100,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-30T18:48:20Z",
+        "updated_at": "2026-12-31T05:02:39Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 2173,
+          "commits_90d": 2158,
           "contributors": 203,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -114,7 +114,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-30T18:48:20Z",
+        "updated_at": "2026-12-31T05:02:40Z",
         "ver": 1
       },
       "graph": {
@@ -209,7 +209,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-30T18:48:20Z",
+        "updated_at": "2026-12-31T05:02:40Z",
         "ver": 1
       },
       "platform": {
@@ -228,7 +228,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-30T18:48:19Z",
+        "updated_at": "2026-12-31T05:02:38Z",
         "ver": 1
       },
       "progress": {
@@ -244,7 +244,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.progress",
-        "updated_at": "2026-12-30T18:48:21Z",
+        "updated_at": "2026-12-31T05:02:41Z",
         "ver": 1
       },
       "secrets": {
@@ -256,7 +256,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.secrets",
-        "updated_at": "2026-12-30T18:48:39Z",
+        "updated_at": "2026-12-31T05:03:09Z",
         "ver": 1
       },
       "security": {
@@ -276,7 +276,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-30T18:48:18Z",
+        "updated_at": "2026-12-31T05:02:38Z",
         "ver": 1
       },
       "size": {
@@ -286,7 +286,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-30T18:48:20Z",
+        "updated_at": "2026-12-31T05:02:40Z",
         "ver": 1
       }
     },
@@ -307,6 +307,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 677.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 680.0
         }
       ],
       "ci.pass_rate.30d": [
@@ -325,6 +329,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 0.875
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 0.833
         }
       ],
       "ci.runs_completed.30d": [
@@ -343,6 +351,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 8.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 12.0
         }
       ],
       "code.files": [
@@ -352,6 +364,10 @@
         },
         {
           "ts": "2026-12-28T05:02:31Z",
+          "value": 529.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
           "value": 529.0
         }
       ],
@@ -363,6 +379,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 547449.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 547644.0
         }
       ],
       "code.unsafe_blocks": [
@@ -372,6 +392,10 @@
         },
         {
           "ts": "2026-12-28T05:02:31Z",
+          "value": 48.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
           "value": 48.0
         }
       ],
@@ -383,6 +407,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 26194.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 26194.0
         }
       ],
       "graph.deps_direct": [
@@ -392,6 +420,10 @@
         },
         {
           "ts": "2026-12-28T05:02:31Z",
+          "value": 69.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
           "value": 69.0
         }
       ],
@@ -403,6 +435,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 39.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 39.0
         }
       ],
       "graph.lock_packages": [
@@ -412,6 +448,10 @@
         },
         {
           "ts": "2026-12-28T05:02:31Z",
+          "value": 535.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
           "value": 535.0
         }
       ],
@@ -423,6 +463,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 0.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 0.0
         }
       ],
       "progress.open_issues": [
@@ -433,6 +477,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 0.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 0.0
         }
       ],
       "progress.todo": [
@@ -442,6 +490,10 @@
         },
         {
           "ts": "2026-12-28T05:02:31Z",
+          "value": 1.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
           "value": 1.0
         }
       ],
@@ -461,6 +513,10 @@
         {
           "ts": "2026-12-28T05:02:31Z",
           "value": 1.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
+          "value": 1.0
         }
       ],
       "security.secrets_found": [
@@ -470,6 +526,10 @@
         },
         {
           "ts": "2026-12-28T05:02:31Z",
+          "value": 13.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
           "value": 13.0
         }
       ],
@@ -488,6 +548,10 @@
         },
         {
           "ts": "2026-12-28T05:02:31Z",
+          "value": 1.0
+        },
+        {
+          "ts": "2026-12-30T18:48:40Z",
           "value": 1.0
         }
       ]
@@ -519,14 +583,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/ai-memory/actions",
         "unit": "ratio",
-        "value": 0.833
+        "value": 0.846
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/ai-memory/actions",
         "unit": "count",
-        "value": 12
+        "value": 13
       },
       {
         "label": "measured",
@@ -639,6 +703,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-30T18:48:40Z",
+  "updated_at": "2026-12-31T05:03:10Z",
   "ver": 1
 }
