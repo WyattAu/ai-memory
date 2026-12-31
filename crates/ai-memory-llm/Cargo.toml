@@ -13,6 +13,7 @@ description = "LLM provider trait with typed Anthropic, OpenAI, Gemini, Codex, O
 # first run.
 
 [dependencies]
+units-kit.workspace = true
 ai-memory-core.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true

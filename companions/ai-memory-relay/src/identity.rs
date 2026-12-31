@@ -26,7 +26,7 @@ pub const MAX_SESSION_ID_LEN: usize = 256;
 /// Native cwd, preserved exactly as the harness reported it.
 pub const MAX_CWD_LEN: usize = 4096;
 /// Canonicalized body bytes accepted for one event.
-pub const MAX_BODY_BYTES: usize = 256 * 1024;
+pub const MAX_BODY_BYTES: usize = 256 * units::bytes::KIB as usize;
 /// Items in one `POST /hook/batch` (server: `MAX_HOOK_BATCH_ITEMS`).
 pub const MAX_BATCH_ITEMS: usize = 256;
 /// Server ingest keys expire after 30 days; nothing older may be auto-resent.

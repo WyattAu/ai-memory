@@ -2488,7 +2488,7 @@ struct ShellWords {
 /// hook reads an unbounded payload and only the glob walk is timed, so a
 /// longer command is unprovable: metadata-only under an active policy, and
 /// no marker lookup (the invalid-policy decision, metadata-only for a shell).
-pub const MAX_SHELL_COMMAND_CHARS: usize = 1024 * 1024;
+pub const MAX_SHELL_COMMAND_CHARS: usize = units::bytes::MIB as usize;
 
 impl ShellCommand<'_> {
     /// Longer than [`MAX_SHELL_COMMAND_CHARS`].

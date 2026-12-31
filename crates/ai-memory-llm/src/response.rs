@@ -9,8 +9,8 @@ use crate::text::truncate_with_ellipsis;
 /// Generous cap for successful provider responses. Normal chat, structured
 /// output, SSE transcripts, and embedding payloads are far smaller; this only
 /// protects us from broken or hostile provider endpoints buffering forever.
-pub(crate) const MAX_PROVIDER_RESPONSE_BYTES: usize = 16 * 1024 * 1024;
-const MAX_PROVIDER_ERROR_BYTES: usize = 1024 * 1024;
+pub(crate) const MAX_PROVIDER_RESPONSE_BYTES: usize = 16 * units::bytes::MIB as usize;
+const MAX_PROVIDER_ERROR_BYTES: usize = units::bytes::MIB as usize;
 const DISPLAY_ERROR_BYTES: usize = 1024;
 
 pub(crate) async fn response_bytes_limited(

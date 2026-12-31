@@ -26,9 +26,9 @@ use crate::openai_oauth::{
 use crate::provider::LlmProvider;
 use crate::types::{ChatRequest, ChatResponse, ExtraHeaders, ReasoningEffort};
 
-const MAX_JSONL_LINE_BYTES: usize = 256 * 1024;
-const MAX_STDOUT_BYTES: usize = 1024 * 1024;
-const MAX_STDERR_BYTES: usize = 64 * 1024;
+const MAX_JSONL_LINE_BYTES: usize = 256 * units::bytes::KIB as usize;
+const MAX_STDOUT_BYTES: usize = units::bytes::MIB as usize;
+const MAX_STDERR_BYTES: usize = 64 * units::bytes::KIB as usize;
 const MAX_RECOVERY_SECS: u64 = 30;
 
 #[derive(Deserialize)]

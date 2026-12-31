@@ -98,7 +98,7 @@ pub fn item_url(base: &str, binding: &Binding, item: &PendingItem) -> String {
 /// Largest ack body the relay will read. A 256-index ack is under 2 KiB; 64 KiB
 /// leaves room for future fields while refusing to stream an unbounded response
 /// from a server that is not behaving like ai-memory.
-pub const MAX_ACK_BYTES: usize = 64 * 1024;
+pub const MAX_ACK_BYTES: usize = 64 * units::bytes::KIB as usize;
 
 /// One completed HTTP exchange. The body is bounded and never logged.
 pub struct Delivery {

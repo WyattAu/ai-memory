@@ -26,6 +26,6 @@ pub mod sync;
 pub const MAX_PAGES: usize = 10_000;
 /// Hard ceiling on one page body. The server's own HTTP cap is 10 MiB, so
 /// anything near this bound already indicates a broken projection.
-pub const MAX_BODY_BYTES: usize = 8 * 1024 * 1024;
+pub const MAX_BODY_BYTES: usize = 8 * units::bytes::MIB as usize;
 /// Directory (inside `--dest`) holding the single local state file.
 pub const STATE_DIR: &str = ".ai-memory-wikisync";

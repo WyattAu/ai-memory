@@ -24,11 +24,11 @@ const CONVERSATION_IMPORT_VERSION: &str = "external-conversation-v1";
 const DEFAULT_SERVER_URL: &str = "http://127.0.0.1:49374";
 const EXTERNAL_IMPORT_AGENT: &str = "external-import";
 const EXTERNAL_IMPORT_EXTENSION: &str = "ai-memory-importer";
-const MAX_CONVERSATION_FILE_BYTES: u64 = 2 * 1024 * 1024;
+const MAX_CONVERSATION_FILE_BYTES: u64 = 2 * units::bytes::MIB;
 const MAX_CONVERSATION_MESSAGES: usize = 128;
-const MAX_USER_MESSAGE_BYTES: usize = 16 * 1024;
+const MAX_USER_MESSAGE_BYTES: usize = 16 * units::bytes::KIB as usize;
 const MAX_EXTENSION_MESSAGE_BYTES: usize = 2_000;
-const MAX_CONVERSATION_TOTAL_BYTES: usize = 1024 * 1024;
+const MAX_CONVERSATION_TOTAL_BYTES: usize = units::bytes::MIB as usize;
 
 #[derive(Parser, Debug)]
 #[command(author, version, about = "Optional ai-memory import companion")]

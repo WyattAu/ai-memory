@@ -7,6 +7,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
+units-kit.workspace = true
 anyhow = "1"
 clap = { version = "4", features = ["derive", "env"] }
 # Native roots, matching the workspace: the export reads from the same server

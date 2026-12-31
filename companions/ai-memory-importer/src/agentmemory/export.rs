@@ -46,9 +46,9 @@ const IMPORT_VERSION: &str = "agentmemory-export-v1";
 /// The `source` every replayed observation session names.
 const SOURCE: &str = "agentmemory";
 /// Bound on the export file.
-const MAX_EXPORT_BYTES: u64 = 256 * 1024 * 1024;
+const MAX_EXPORT_BYTES: u64 = 256 * units::bytes::MIB;
 /// Bound on the mapping file.
-const MAX_MAPPING_BYTES: u64 = 1024 * 1024;
+const MAX_MAPPING_BYTES: u64 = units::bytes::MIB;
 /// One hook batch holds at most 256 items: a session start, its
 /// observations, and a session end.
 const MAX_REPLAYED_OBSERVATIONS: usize = 254;

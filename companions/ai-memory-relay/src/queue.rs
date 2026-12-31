@@ -19,7 +19,7 @@ use crate::identity::{MAX_BODY_BYTES, RETRY_WINDOW_MS, TERMINAL_EVENTS, ValidEve
 /// Undelivered events allowed in one queue.
 pub const MAX_PENDING_ITEMS: i64 = 50_000;
 /// Undelivered body bytes allowed in one queue.
-pub const MAX_PENDING_BYTES: i64 = 64 * 1024 * 1024;
+pub const MAX_PENDING_BYTES: i64 = 64 * units::bytes::MIB as i64;
 /// Pending events plus retained receipts. Admission reserves one receipt for
 /// each new event so acknowledgement cannot exceed the limit.
 pub const MAX_RECEIPTS: i64 = 200_000;

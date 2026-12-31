@@ -28,7 +28,7 @@ use crate::{
 
 const IMPORT_VERSION: &str = "agentmemory-vault-v1";
 /// Bound on one vault page.
-const MAX_FILE_BYTES: u64 = 1024 * 1024;
+const MAX_FILE_BYTES: u64 = units::bytes::MIB;
 /// Bound on the number of pages one vault import plans.
 const MAX_FILES: usize = 100_000;
 

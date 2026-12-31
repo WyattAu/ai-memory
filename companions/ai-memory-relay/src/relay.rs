@@ -17,12 +17,12 @@ use crate::identity::{self, InputEvent, MAX_BATCH_ITEMS, ValidEvent};
 use crate::queue::{self, Batch, BindOutcome, Binding, PendingItem, Queue};
 
 /// Largest `enqueue --file` input accepted, before parsing.
-pub const MAX_INPUT_BYTES: u64 = 32 * 1024 * 1024;
+pub const MAX_INPUT_BYTES: u64 = 32 * units::bytes::MIB;
 /// Most events accepted from one input file.
 pub const MAX_INPUT_ITEMS: usize = 10_000;
 /// Wire-byte budget for one batch. The server's `/hook` body limit is 10 MiB
 /// (`serve.rs`); core's own spool drain uses 8 MiB, and so does this.
-pub const MAX_BATCH_BYTES: usize = 8 * 1024 * 1024;
+pub const MAX_BATCH_BYTES: usize = 8 * units::bytes::MIB as usize;
 /// JSON framing charged per item on top of its URL and body: `{"url":"","body":},`.
 const ITEM_FRAMING_BYTES: usize = 32;
 /// Transport retries per batch, on top of the first attempt.

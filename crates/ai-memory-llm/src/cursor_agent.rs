@@ -36,8 +36,8 @@ use crate::types::{ChatRequest, ChatResponse, Role};
 /// from that list.
 pub const CURSOR_DEFAULT_MODEL: &str = "cursor-grok-4.6-high";
 
-const MAX_STDOUT_BYTES: usize = 1024 * 1024;
-const MAX_STDERR_BYTES: usize = 64 * 1024;
+const MAX_STDOUT_BYTES: usize = units::bytes::MIB as usize;
+const MAX_STDERR_BYTES: usize = 64 * units::bytes::KIB as usize;
 
 /// Variables the child keeps, compared ASCII-case-insensitively (Windows
 /// names are case-insensitive and proxies come in both cases): identity and

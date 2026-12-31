@@ -8,6 +8,7 @@ license = "MIT"
 publish = false
 
 [dependencies]
+units-kit.workspace = true
 ai-memory-client = { version = "0.1.0", path = "../ai-memory-client" }
 anyhow = "1"
 clap = { version = "4", features = ["derive", "env"] }
